@@ -109,6 +109,34 @@ def inspect_pair(m, i, j):
     )
 
 
+def explain(m, first):
+    a = int(m["reverse"])
+    b = 1 - a
+    path = [(a, a), (b, a) if first == "client" else (a, b), (b, b)]
+    row = {"order": first, "path": [[i + 1, j + 1] for i, j in path]}
+    if not m["allowC" if first == "client" else "allowS"]:
+        return dict(row, reason="excluded", stage=0)
+    if m["horizon"] < 5:
+        return dict(row, reason="horizon", stage=0)
+    for stage, (i, j) in enumerate(path, 1):
+        p = inspect_pair(m, i, j)
+        for key in ("wire", "contract"):
+            if not p[key]:
+                return dict(row, reason=key, stage=stage)
+        if not m["observe"]:
+            if p["retryEffects"] != 1:
+                return dict(row, reason="ambiguous retry", stage=stage)
+            if "transfer" in m and stage > 1 and path[stage - 2][1] != j:
+                outgoing = m["servers"][a]
+                if not (
+                    m["transfer"]
+                    and outgoing["durable"]
+                    and outgoing["attempt"] == m["servers"][b]["attempt"]
+                ):
+                    return dict(row, reason="handover", stage=stage)
+    return dict(row, reason="robust", stage=3)
+
+
 def solve(m):
     try:
         validate(m)
@@ -201,7 +229,10 @@ def solve(m):
                     ],
                 )
                 break
+    orders = [explain(m, first) for first in ("client", "server")]
     return dict(
+        orders=orders,
+        loss=None if root else dict(schema="loss/1", digest=digest(m), orders=orders),
         status="PASS" if root else "NO_STRATEGY",
         digest=digest(m),
         initial=[a + 1, a + 1],

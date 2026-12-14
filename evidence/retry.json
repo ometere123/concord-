@@ -1,4 +1,45 @@
 {
+  "orders": [
+    {
+      "order": "client",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reason": "robust",
+      "stage": 3
+    },
+    {
+      "order": "server",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reason": "ambiguous retry",
+      "stage": 2
+    }
+  ],
+  "loss": null,
   "status": "PASS",
   "digest": "3205bea1c86bf182404ea9a719be133357e841fde11131fdff37749525738e5b",
   "initial": [

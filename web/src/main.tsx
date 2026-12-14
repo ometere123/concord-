@@ -165,13 +165,17 @@ function App() {
     seek(0);
     filter("");
   }
-  function run(proof?: any) {
+  function run(proof?: string, rawModel?: string) {
     reset(m);
     wait(true);
     const w = (worker.current = new Worker("/worker.js", { type: "module" }));
     function finish(data: any) {
       if (worker.current !== w) return;
       wait(false);
+      if (data.modelInput) {
+        set(data.modelInput);
+        delete data.modelInput;
+      }
       result(data);
       log((h) => [
         data.status + "  ·  " + (data.digest?.slice(0, 12) ?? data.reason),
@@ -181,12 +185,12 @@ function App() {
     w.onmessage = (e) => finish(e.data);
     w.onerror = () =>
       finish({ status: "UNKNOWN", reason: "Worker failed to load" });
-    w.postMessage(proof === undefined ? { model: m } : { model: m, proof });
+    w.postMessage({ model: m, rawModel, proof });
   }
   function upload(policy = false) {
     return (
       <label className="file">
-        {policy ? "Check policy" : "Import model"}
+        {policy ? "Check proof" : "Import model"}
         <input
           type="file"
           accept=".json"
@@ -196,17 +200,11 @@ function App() {
             if (!file) return;
             try {
               if (file.size > 65536) throw Error("64 KiB limit");
-              const obj = JSON.parse(await file.text());
-              if (policy) run(obj);
-              else {
-                if (
-                  !obj ||
-                  obj.schema !== "concord/1" ||
-                  !Number.isInteger(obj.horizon)
-                )
-                  throw Error("Expected concord/1");
-                reset(obj);
-              }
+              const raw = new TextDecoder("utf-8", { fatal: true }).decode(
+                await file.arrayBuffer(),
+              );
+              if (policy) run(raw);
+              else run(undefined, raw);
             } catch (err) {
               reset(m);
               result({ status: "UNKNOWN", reason: String(err) });
@@ -303,7 +301,7 @@ function App() {
                 cert.root.move +
                 " first. Independent policy check " +
                 (r.checked ? "passed." : "failed.")
-              : "No winning policy within this decision horizon."}
+              : "No winning policy within this decision horizon. Both orders independently checked."}
           </p>
           {w && (
             <p className="danger">
@@ -400,6 +398,55 @@ function App() {
             Horizon {m.horizon} · Both hidden outcomes must finish with one
             effect. A single successful path is insufficient.
           </p>
+          <div className="orders">
+            {r.orders.map((entry: any) => (
+              <div key={entry.order}>
+                <small>{entry.order} first</small>
+                <h3>
+                  {entry.reason === "robust"
+                    ? "Robust"
+                    : entry.reason === "excluded"
+                      ? "Excluded"
+                      : "Blocked"}
+                </h3>
+                <div className="routeLine">
+                  {entry.path.map(([c, s]: number[], i: number) => (
+                    <React.Fragment key={i}>
+                      {i > 0 ? " → " : ""}
+                      <span
+                        className={
+                          entry.stage === i + 1 && entry.reason !== "robust"
+                            ? "danger"
+                            : ""
+                        }
+                      >
+                        C{c}·S{s}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+                <p>
+                  {
+                    (
+                      {
+                        robust: "All permitted outcomes settle exactly once.",
+                        excluded: "This first move is disabled in Overview.",
+                        horizon:
+                          "Three recoveries and two changes require five decisions.",
+                        wire: "The payload widths disagree.",
+                        contract:
+                          "The accepted range, unit or signal declaration differs.",
+                        handover:
+                          "The replacement cannot recognize a prior commit. Retry may duplicate it and skipping may lose it.",
+                        "ambiguous retry":
+                          "A blind retry may commit twice. Skipping may leave zero effects.",
+                      } as Record<string, string>
+                    )[entry.reason]
+                  }
+                </p>
+              </div>
+            ))}
+          </div>
           {cert
             ? [cert.root, cert.root.next, cert.root.next.next].map((n, i) => (
                 <article key={i}>
@@ -464,13 +511,18 @@ function App() {
       <>
         <h2>Evidence bundle</h2>
         <p>
-          Policy check · {cert ? (r.checked ? "PASS" : "FAIL") : "N/A"} /
-          Uploaded policy ·{" "}
+          {cert ? "Policy" : "Bounded loss"} check ·{" "}
+          {r.checked ? "PASS" : "FAIL"} / Uploaded proof ·{" "}
           {r.uploaded === undefined ? "None" : r.uploaded ? "PASS" : "FAIL"}
         </p>
         <pre>SHA-256　{r.digest}</pre>
         <div className="actions">
           {upload(true)}
+          {r.loss && (
+            <button onClick={() => save(r.loss, "loss")}>
+              Export loss proof ↓
+            </button>
+          )}
           {cert && (
             <button onClick={() => save(cert, "policy")}>
               Export policy ↓

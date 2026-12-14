@@ -21,4 +21,8 @@ PASS includes a policy/1 certificate with a SHA-256 binding to sorted compact AS
 
 ## Limits and security
 
-Use trusted local paths for CLI files. JSON only, 64 KiB for CLI and browser uploads and 4 MB per CLI catalog. The CLI rejects duplicate keys. Browser JSON.parse retains the last duplicate, so compare normalized model digests. No uploaded script runs. Results stay in memory and reload clears the session. No telemetry, storage or backend. Run the static artifact over HTTP. The worker needs same-origin WASM. No guarantee for native layouts, devctl numbers, unblock races, target permissions, timing, concurrent clients, verified observation sensors or arbitrary C/C++. No automatic deployment or repair.
+Use trusted local paths for CLI files. JSON only, 64 KiB for CLI and browser uploads and 4 MB per CLI catalog. The CLI and browser worker both reject duplicate JSON keys before analysis. No uploaded script runs. Results stay in memory and reload clears the session. No telemetry, storage or backend. Run the static artifact over HTTP. The worker needs same-origin WASM. No guarantee for native layouts, devctl numbers, unblock races, target permissions, timing, concurrent clients, verified observation sensors or arbitrary C/C++. No automatic deployment or repair.
+
+## Bounded loss proofs in 0.2
+
+The report compares client-first and server-first paths. For NO_STRATEGY, loss/1 binds the model digest to both ordered paths and a blocking reason for each. Exclusion and horizon are stage zero. Other reasons refer to one of the three required version pairs. An indistinguishable absent effect rules out skip. A prior commit whose key cannot be recognized rules out retry. No other recovery action is in this library. This argument also covers a record lost during an incoming server change. The validator checks both paths and recomputes each cited obstruction. It rejects missing paths and unsupported reasons. These are proofs about a bounded game only.

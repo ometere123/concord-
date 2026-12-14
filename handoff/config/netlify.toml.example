@@ -1,18 +1,21 @@
-# Candidate only: adapt after validating real packaging of the shared browser core.
 [build]
-  base = "web"
-  command = "npm run build"
-  publish = "dist"
+  command = "node web/verify-source.mjs && cd web && npm ci --ignore-scripts && npm run build"
+  publish = "web/dist"
 
 [[headers]]
   for = "/*"
   [headers.values]
+    Content-Security-Policy = "default-src 'self'; font-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
     X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "DENY"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-
-# Ensure static runtime assets exist before applying SPA fallback.
+    Referrer-Policy = "no-referrer"
+[[headers]]
+  for = "/py/*.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+[[headers]]
+  for = "/worker.js"
+  [headers.values]
+    Content-Type = "text/javascript"
 [[redirects]]
   from = "/*"
   to = "/index.html"

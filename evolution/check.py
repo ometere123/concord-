@@ -10,7 +10,76 @@ def compatible(m, c, s):
     return rows[c] == rows[s]
 
 
+def check_loss(m, cert):
+    """Validate a blocking stage for every possible first move without invoking search."""
+    try:
+        validate(m)
+        if (
+            set(cert) != {"schema", "digest", "orders"}
+            or cert["schema"] != "loss/1"
+            or cert["digest"] != digest(m)
+        ):
+            return False
+        if type(cert["orders"]) != list or len(cert["orders"]) != 2:
+            return False
+        start = 2 if m["reverse"] else 1
+        goal = 3 - start
+        for k, entry in enumerate(cert["orders"]):
+            if (
+                set(entry) != {"path", "order", "stage", "reason"}
+                or entry["order"] != ("client", "server")[k]
+            ):
+                return False
+            mid = [start, goal] if k else [goal, start]
+            path = [[start, start], mid, [goal, goal]]
+            if canonical(path) != canonical(entry["path"]):
+                return False
+            reason = entry["reason"]
+            stage = entry["stage"]
+            if type(stage) != int or not 0 <= stage <= 3:
+                return False
+            enabled = m[("allowC", "allowS")[k]]
+            if not enabled or m["horizon"] < 5:
+                if stage or reason != ("horizon" if enabled else "excluded"):
+                    return False
+                continue
+            if not stage:
+                return False
+            i, j = path[stage - 1]
+            x, y = m["clients"][i - 1], m["servers"][j - 1]
+            if reason == "wire":
+                if x["wire"] == y["wire"]:
+                    return False
+            elif reason == "contract":
+                if (
+                    compatible(m, i - 1, j - 1)
+                    and x["unit"] == y["unit"]
+                    and x["max"] <= y["max"]
+                ):
+                    return False
+            elif reason == "handover":
+                if m["observe"] or "transfer" not in m or stage != 3 - k:
+                    return False
+                prior = m["servers"][start - 1]
+                if (
+                    m["transfer"]
+                    and prior["durable"]
+                    and prior["attempt"] == y["attempt"]
+                ):
+                    return False
+            elif reason == "ambiguous retry":
+                if m["observe"] or (y["durable"] and not (x["fresh"] and y["attempt"])):
+                    return False
+            else:
+                return False
+        return True
+    except (TypeError, ValueError, KeyError, RecursionError):
+        return False
+
+
 def check(m, cert):
+    if isinstance(cert, dict) and cert.get("schema") == "loss/1":
+        return check_loss(m, cert)
     try:
         validate(m)
         if (

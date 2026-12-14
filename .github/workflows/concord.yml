@@ -31,6 +31,7 @@ jobs:
           python -m unittest evolution.test_game
           python -m evolution.bench
           git diff --exit-code evidence/results.jsonl
+      - run: node web/verify-source.test.mjs
       - run: cd web && npm ci --ignore-scripts && npm run build
       - run: |
           python -m evolution.preview &

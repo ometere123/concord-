@@ -1,2 +1,2 @@
-Counter({'NO_STRATEGY': 1614, 'endpoint_false_accept': 734, 'PASS': 434, 'joint': 32}) 0.10511958999995841
+Counter({'NO_STRATEGY': 1614, 'endpoint_false_accept': 734, 'PASS': 434, 'joint': 32}) 0.16770422399986273
 Counter({'PASS': 74, 'NO_STRATEGY': 54, 'handover_only': 36})

@@ -9,5 +9,5 @@ Try the retry sample, then force server first. Enable a reliable commit observat
 ## Publication checklist
 
 1. Verify current rules, deadlines, team eligibility and category at https://qnx.devpost.com/rules.
-2. After review and merge, connect only https://github.com/ometere123/concord- to Netlify on an eligible free account with sufficient credits. Select main and the root netlify.toml settings. Leave base empty. Avoid paid add-ons. Verify /workbench/counterexamples by direct navigation and repeat JUDGES.md on the deployment. Confirm WASM MIME, browser console and the download/check round trip.
+2. Connect only https://github.com/ometere123/concord- to Netlify on an eligible free account with sufficient credits. Select main and the root netlify.toml settings. Leave base empty. Avoid paid add-ons. Verify /workbench/counterexamples by direct navigation and repeat JUDGES.md on the deployment. Confirm WASM MIME, browser console and the download/check round trip.
 3. Upload the captioned MP4 publicly to the authorized YouTube channel. Use the landing capture for the thumbnail. Check playback and captions while signed out. Enter the verified public repository, demo, tutorial and video links in Devpost and submit only after confirming current rules and rights.

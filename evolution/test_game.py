@@ -78,3 +78,42 @@ class Game(unittest.TestCase):
         self.assertEqual(analyze(self.m)["status"], "NO_STRATEGY")
         self.m["observe"] = True
         self.assertTrue(analyze(self.m)["checked"])
+
+    def test_order_explanations(self):
+        for name, first, second in json.loads(Path("evidence/orders.json").read_text()):
+            with self.subTest(name=name):
+                m = copy.deepcopy(self.m)
+                if name == "pending":
+                    m = json.loads(Path("evolution/pending.json").read_text())
+                if name == "observed":
+                    m.update(observe=True)
+                if name == "restricted":
+                    m.update(allowC=False)
+                if name == "short":
+                    m.update(horizon=4)
+                if name == "denied":
+                    m.update(allowC=False, allowS=False)
+                if name == "rollback":
+                    m.update(reverse=True)
+                if name == "wire":
+                    m["servers"][1]["wire"] = "u16le"
+                if name == "range":
+                    m["servers"][1]["max"] = 1
+                r = analyze(m)
+                self.assertEqual(
+                    [row["reason"] for row in r["orders"]], [first, second]
+                )
+                self.assertTrue(r["checked"])
+                if r["loss"]:
+                    cert = r["loss"]
+                    for field, replacement in [
+                        ("path", []),
+                        ("reason", "robust"),
+                        ("stage", True),
+                        ("order", "server"),
+                    ]:
+                        bad = copy.deepcopy(cert)
+                        bad["orders"][0][field] = replacement
+                        self.assertFalse(check(m, bad))
+                    self.assertFalse(check(m, dict(cert, orders=cert["orders"][:1])))
+                    self.assertFalse(check(m, dict(cert, digest="forged")))

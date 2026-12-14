@@ -11,7 +11,7 @@ This is a build specification and executable reference-case package, NOT a compl
 2. Extract this handoff into the repository (for example under `handoff/`). If using an agent that cannot read chat attachments, commit these documents into the repo through GitHub's browser upload or another authorized mechanism. No local dev machine required.
 3. Connect the repo to Codex Cloud; permit read access to the public research sources and dependency registries. Reference repositories are read-only. Use the standalone `CODEX_MASTER_PROMPT.md` as the task. Claude Code is an optional alternate executor, not a dependency.
 4. Keep application secrets and environment variables empty. The core is local/host-side and the browser is static. Do not install QNX SDK as a prerequisite.
-5. When verified, connect the repo to Netlify via its GitHub integration, on the free plan. Do not deploy every intermediate commit. Review/merge/publish and upload the video or submit via Devpost only with authorized account access.
+5. When verified, connect the repo to Netlify via its GitHub integration, on the free plan. Do not deploy every intermediate commit. Publish and upload the video or submit via Devpost only with authorized account access.
 
 ## Contents
 - `CODEX_MASTER_PROMPT.md`: self-contained execution directive.

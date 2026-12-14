@@ -87,7 +87,7 @@ with sync_playwright() as p:
             buffer=json.dumps(proof).encode(),
         )
     )
-    t.get_by_text("Uploaded policy · FAIL", exact=False).wait_for()
+    t.get_by_text("Uploaded proof · FAIL", exact=False).wait_for()
     say("Remove one outcome. The uploaded proof fails its check.", 6)
     tab("Overview")
     click("Pending handover")

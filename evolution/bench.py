@@ -21,6 +21,9 @@ with open("evidence/results.jsonl", "w") as out:
             win == expected["robust"]
             and (r["pairs"][1]["retryEffects"] == 2) == expected["retryFails"]
         )
+        assert win == any(t["reason"] == "robust" for t in r["orders"])
+        if not win:
+            assert check(m, r["loss"])
         if win:
             assert check(m, r["certificate"])
         if r["witness"]:
@@ -49,6 +52,9 @@ for row in open("evidence/heldout.jsonl"):
         m["servers"][k].update(attempt=bits[k + 2], durable=True)
     r = solve(m)
     assert (r["status"] == "PASS") == expected
+    assert expected == any(t["reason"] == "robust" for t in r["orders"])
+    if not expected:
+        assert check(m, r["loss"])
     if expected:
         assert check(m, r["certificate"])
     if r["witness"]:

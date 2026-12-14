@@ -350,3 +350,24 @@ pre {
     grid-template-columns: 1fr 1fr;
   }
 }
+.orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.orders > div {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fafbfd;
+}
+.routeLine {
+  font:
+    14px "IBM Plex Mono",
+    monospace;
+}
+.routeLine .danger {
+  font-weight: 700;
+  text-decoration: underline;
+}

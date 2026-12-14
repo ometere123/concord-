@@ -37,4 +37,13 @@ Compare the projected sensor metadata and SHA-256. Only the catalog metadata is 
 
 ## Codelab
 
-Open /codelab on the running preview. Choose Retry sample, run, inspect Interactions and step through Counterexamples. In Overview disable Client first. Rerun to exhaust the remaining order. Enable Observe commit to split the hidden outcomes. Export the policy from Evidence and remove its committed branch. Reimport through Check policy. Uploaded policy should read FAIL even while the computed policy passes. Pending handover provides a second example. See [semantics](evolution/README.md) and [research](evidence/SOURCES.md).
+Open /codelab on the running preview. Choose Retry sample, run, inspect Interactions and step through Counterexamples. In Overview disable Client first. Rerun to exhaust the remaining order. Enable Observe commit to split the hidden outcomes. Export the policy from Evidence and remove its committed branch. Reimport through Check proof. Uploaded proof should read FAIL even while the computed policy passes. Pending handover provides a second example. See [semantics](evolution/README.md) and [research](evidence/SOURCES.md).
+
+## Recheck a negative result
+
+In the Pending handover sample, run verification and inspect both orders in Transitions. In Evidence choose Export loss proof and then Check proof. The check passes while the strategy verdict remains NO_STRATEGY. The CLI can also check this proof independently.
+
+```sh
+python -c 'import json;print(json.dumps(json.load(open("evidence/pending.json"))["loss"]))' >/tmp/loss.json
+concord evolution/pending.json --check /tmp/loss.json
+```

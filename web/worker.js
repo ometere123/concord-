@@ -19,15 +19,20 @@ onmessage = async ({ data }) => {
         p.runPython(`
 from evolution.run import analyze, json, unique, check
 data=json.loads(payload,object_pairs_hook=unique)
-model=data['model']
+model=json.loads(data['rawModel'],object_pairs_hook=unique) if 'rawModel' in data else data['model']
 result=analyze(model)
+if 'rawModel' in data and result['status']!='UNKNOWN':
+    result['modelInput']=model
 if 'proof' in data:
-    result['uploaded']=check(model,data['proof'])
+    result['uploaded']=check(model,json.loads(data['proof'],object_pairs_hook=unique))
 json.dumps(result)
 `),
       ),
     );
   } catch (e) {
-    postMessage({ status: "UNKNOWN", reason: String(e) });
+    postMessage({
+      status: "UNKNOWN",
+      reason: String(e).split("\n").filter(Boolean).pop(),
+    });
   }
 };

@@ -67,7 +67,7 @@ with sync_playwright() as p:
     click("Cancel")
     t.get_by_text("Cancelled").wait_for()
     t.locator("input[type=file]").set_input_files("evolution/sample.json")
-    run()
+    t.locator(".toolbar").get_by_text("PASS", exact=True).wait_for()
     for name in [
         "Overview",
         "Interactions",
@@ -84,10 +84,16 @@ with sync_playwright() as p:
         click("Export policy ↓")
     assert json.loads(dl.value.path().read_text()) == actual[0]["certificate"]
     t.locator("input[type=file]").set_input_files(dl.value.path())
-    t.get_by_text("Uploaded policy · PASS", exact=False).wait_for()
+    t.get_by_text("Uploaded proof · PASS", exact=False).wait_for()
     click("Overview")
     click("Client first")
     run("NO_STRATEGY")
+    t.locator(".work nav").get_by_text("Evidence", exact=True).click()
+    with t.expect_download() as loss:
+        click("Export loss proof ↓")
+    t.locator("input[type=file]").set_input_files(loss.value.path())
+    t.get_by_text("Uploaded proof · PASS", exact=False).wait_for()
+    click("Overview")
     click("Observe commit")
     run()
     assert not errors, errors

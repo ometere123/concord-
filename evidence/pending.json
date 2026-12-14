@@ -1,4 +1,88 @@
 {
+  "orders": [
+    {
+      "order": "client",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reason": "handover",
+      "stage": 3
+    },
+    {
+      "order": "server",
+      "path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reason": "handover",
+      "stage": 2
+    }
+  ],
+  "loss": {
+    "schema": "loss/1",
+    "digest": "d6fce5770ba4f09b10797c5ca3842f7bc3a86864de4229a2c6d088bbe314b044",
+    "orders": [
+      {
+        "order": "client",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reason": "handover",
+        "stage": 3
+      },
+      {
+        "order": "server",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reason": "handover",
+        "stage": 2
+      }
+    ]
+  },
   "status": "NO_STRATEGY",
   "digest": "d6fce5770ba4f09b10797c5ca3842f7bc3a86864de4229a2c6d088bbe314b044",
   "initial": [
@@ -75,6 +159,6 @@
     ]
   },
   "certificate": null,
-  "checked": null,
+  "checked": true,
   "replayed": true
 }

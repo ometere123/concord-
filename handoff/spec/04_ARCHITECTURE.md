@@ -4,7 +4,7 @@ Use Python 3.12 (or available supported 3.x after preflight) for a portable pure
 
 ## Repository layout
 ```
-concord/ (repo)
+concord-/ (repo)
   AGENTS.md README.md LICENSE SECURITY.md CONTRIBUTING.md pyproject.toml
   concord/{model,adapters,extraction,verification,synthesis,certificates,replay,cli,sdk}/
   checker/ schemas/ fixtures/ upstream/ benchmarks/ experiments/ evidence/
