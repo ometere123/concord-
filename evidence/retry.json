@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "digest": "3205bea1c86bf182404ea9a719be133357e841fde11131fdff37749525738e5b",
+  "initial": [
+    1,
+    1
+  ],
+  "horizon": 5,
+  "pairs": [
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 2
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    }
+  ],
+  "witness": {
+    "pair": [
+      1,
+      2
+    ],
+    "request": 42,
+    "property": "exactly one effect under blind retry",
+    "events": [
+      [
+        "receive 100",
+        0
+      ],
+      [
+        "commit",
+        1
+      ],
+      [
+        "interrupt before reply",
+        1
+      ],
+      [
+        "retry 101",
+        2
+      ]
+    ]
+  },
+  "certificate": {
+    "schema": "policy/1",
+    "digest": "3205bea1c86bf182404ea9a719be133357e841fde11131fdff37749525738e5b",
+    "root": {
+      "pair": [
+        1,
+        1
+      ],
+      "observations": {
+        "ambiguous": {
+          "worlds": [
+            0,
+            1
+          ],
+          "action": "retry"
+        }
+      },
+      "move": "client",
+      "next": {
+        "pair": [
+          2,
+          1
+        ],
+        "observations": {
+          "ambiguous": {
+            "worlds": [
+              0,
+              1
+            ],
+            "action": "retry"
+          }
+        },
+        "move": "server",
+        "next": {
+          "pair": [
+            2,
+            2
+          ],
+          "observations": {
+            "ambiguous": {
+              "worlds": [
+                0,
+                1
+              ],
+              "action": "retry"
+            }
+          },
+          "move": "finish"
+        }
+      }
+    }
+  },
+  "checked": true,
+  "replayed": true
+}

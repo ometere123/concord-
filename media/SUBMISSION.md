@@ -1,0 +1,13 @@
+# Devpost draft · Developer Tooling & Host Tools
+
+**Concord — Software changes. Guarantees remain.**
+
+Both endpoints can handle a retry correctly and still duplicate a persistent effect during a rolling upgrade. Concord is a QNX 8.0 host-side experiment in making the release order checkable. It projects selected metadata from real QPP catalogs into a declared two-component model. It searches legal version changes and recovery actions under uncertain commit outcomes. A second Python implementation checks the resulting policy. The static browser workbench runs the same core as the CLI.
+
+Try the retry sample, then force server first. Enable a reliable commit observation to see why a conditional strategy becomes possible. The pending handover example changes the deduplication scheme while a request is unresolved. Both examples are synthetic. The evidence covers finite models and catalog controls. No target execution, upstream defect or system safety claim.
+
+## Publication checklist
+
+1. Verify current rules, deadlines, team eligibility and category at https://qnx.devpost.com/rules.
+2. After review and merge, connect only https://github.com/ometere123/concord- to Netlify on an eligible free account with sufficient credits. Select main and the root netlify.toml settings. Leave base empty. Avoid paid add-ons. Verify /workbench/counterexamples by direct navigation and repeat JUDGES.md on the deployment. Confirm WASM MIME, browser console and the download/check round trip.
+3. Upload the captioned MP4 publicly to the authorized YouTube channel. Use the landing capture for the thumbnail. Check playback and captions while signed out. Enter the verified public repository, demo, tutorial and video links in Devpost and submit only after confirming current rules and rights.

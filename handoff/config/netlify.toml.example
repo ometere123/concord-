@@ -1,0 +1,19 @@
+# Candidate only: adapt after validating real packaging of the shared browser core.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Ensure static runtime assets exist before applying SPA fallback.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

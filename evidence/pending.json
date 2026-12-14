@@ -1,0 +1,80 @@
+{
+  "status": "NO_STRATEGY",
+  "digest": "d6fce5770ba4f09b10797c5ca3842f7bc3a86864de4229a2c6d088bbe314b044",
+  "initial": [
+    1,
+    1
+  ],
+  "horizon": 5,
+  "pairs": [
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    }
+  ],
+  "witness": {
+    "pair": [
+      1,
+      2
+    ],
+    "request": 42,
+    "property": "pending effect survives server replacement",
+    "events": [
+      [
+        "receive 100",
+        0
+      ],
+      [
+        "commit",
+        1
+      ],
+      [
+        "interrupt before reply",
+        1
+      ],
+      [
+        "replace S1 with S2",
+        1
+      ],
+      [
+        "retry 100",
+        2
+      ]
+    ]
+  },
+  "certificate": null,
+  "checked": null,
+  "replayed": true
+}

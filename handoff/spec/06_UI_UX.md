@@ -1,0 +1,19 @@
+# 06 | UI/UX design system
+
+## Reference audit
+Read `bibidee/tally`, `ometere123/clearing`, `ometere123/jestor` using authorized read-only access. First two public URLs checked; Jestor could not be accessed via web in the handoff research. Inspect actual source/UI, live deployments only if accessible, take genuine screenshots for internal analysis. Identify typography, visual hierarchy, rhythm, navigation, buttons, data layout, interaction states, responsive patterns; then create original system for engineering niche. Do not copy logos, assets, code or distinctive composition without permission/license. Record access limitations instead of inventing observations.
+
+## Identity
+Porcelain #F2F1ED; Graphite #18212C; Cobalt #263FC2; Steel #657487; Mist #DDE3EB; Paper #FFFFFF. Cobalt is brand, never use it to imply success; semantic green/red/amber reserved for explicit verdicts with text/icon, not color alone. Use Manrope for headlines, Inter for UI, IBM Plex Mono for code/hashes, or licensed close alternatives. Self-host with license notices; system fallback. Original wordmark and technical visual language, crisp restrained borders, limited corner radii (4–8px), clear data density, consistent 4/8px spacing, accessible focus, no excessive gradients, pill-card clutter, generic robot art or fake terminal outputs. Landing page editorial, workbench practical. Use actual generated technical graphs for evidence, clearly mark schematic visuals. Original copy, no hype or unverifiable claims. Product headline: Software changes. Guarantees remain. Supporting copy must qualify that guarantees are declared and bounded.
+
+## Routes and workflows
+- `/`: navigation Product / Evidence / Docs / GitHub / Open workbench. Hero explains release transition risk; native-vs-host disclosure. Actual demo CTA, concise mechanism, supported inputs, evidence links, limitations, footer attribution. No unmeasured stats.
+- `/workbench`: new/open sample/import model; local file validation, provenance and digest; baseline/candidate selection; bounds; run/cancel; recent runs from local state; warnings for unknown facts.
+- `/workbench/interactions`: graph of components/endpoints with filter/search, selected edge details (wire/semantic/lifecycle properties, source path/line, extracted vs declared tags), accessible table alternative.
+- `/workbench/transitions`: graph or table of reachable version states, proposed strategy branches and rejected actions; inspect exact action and observations; distinguish existential vs robust. No false confidence when truncated; show bounds, progress, terminal states.
+- `/workbench/counterexamples`: ordered actual witness with concrete request identities, versions, events, effect ledger, source links, replay and download. No fabricated animation. Show before/after state.
+- `/workbench/evidence`: report, certificate checker, input digests, actual experiment results, scope, assumptions, unknowns; upload certificate for checking, export JSON and readable report; clear stale state.
+- `/docs`, `/codelab`, `/evidence`: versioned technical documentation, reproducibility and limitations. No dead links, placeholder pages or fake claims. Use Netlify SPA fallback only as appropriate; direct URLs must work.
+
+## Interaction and accessibility
+Keyboard focus order, visible focus, accessible controls, WCAG AA contrast, readable monospace data, responsive narrow layout (graphs scroll/alternate table), error recovery, empty/loading/cancel states, robust input validation. Worker loading and runtime size disclosed. Use no server or API call for verification, no auth walls. Test mobile at ~390px, tablet and desktop ~1440px; check overflow, graph keyboard alternatives, export and imports, direct navigation, refresh, unsupported input. Create screenshots from production build after tests; not concept mockups. No clickable decorative controls; all visible actions work.

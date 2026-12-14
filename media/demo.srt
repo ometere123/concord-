@@ -1,0 +1,84 @@
+1
+00:00:00,173 --> 00:00:06,654
+Can a release fail between two compatible endpoints?
+
+2
+00:00:06,654 --> 00:00:14,946
+Concord runs a bounded QNX host model in your browser.
+
+3
+00:00:14,946 --> 00:00:20,961
+The CLI extracted Vehicle/Speed from the QPP v1.1.0 catalog.
+
+4
+00:00:20,961 --> 00:00:30,713
+Both snapshots are identical. The retry protocol is synthetic.
+
+5
+00:00:30,713 --> 00:00:36,719
+Four client and server pairs agree on wire format and units.
+
+6
+00:00:36,719 --> 00:00:42,787
+Only the old client with the new server fails on blind retry.
+
+7
+00:00:42,787 --> 00:00:47,225
+Request 42 arrives as attempt 100.
+
+8
+00:00:47,225 --> 00:00:51,664
+The server commits one persistent effect.
+
+9
+00:00:51,664 --> 00:00:58,080
+The reply is interrupted. The client cannot see the commit.
+
+10
+00:00:58,080 --> 00:01:04,127
+Attempt 101 bypasses the new deduplication key. Two effects.
+
+11
+00:01:04,127 --> 00:01:09,137
+The checked policy changes the client first.
+
+12
+00:01:09,137 --> 00:01:18,366
+The new client keeps the attempt ID. Retry covers both worlds.
+
+13
+00:01:18,366 --> 00:01:27,614
+Require server first. Neither retry nor skip works in both worlds.
+
+14
+00:01:27,614 --> 00:01:35,086
+With a reliable observation, skip after commit and retry otherwise.
+
+15
+00:01:35,086 --> 00:01:43,461
+The independent checker reconstructs each observation partition.
+
+16
+00:01:43,461 --> 00:01:52,176
+Remove one outcome. The uploaded proof fails its check.
+
+17
+00:01:52,176 --> 00:01:58,184
+A second model carries a pending request across replacement.
+
+18
+00:01:58,184 --> 00:02:03,243
+The next server cannot reuse the previous key scheme.
+
+19
+00:02:03,243 --> 00:02:09,258
+The frozen oracle tests a finite family of synthetic assumptions.
+
+20
+00:02:09,258 --> 00:02:14,750
+No native execution or real upstream defect is claimed.
+
+21
+00:02:14,750 --> 00:02:20,754
+Follow the codelab and check your own release assumptions.
+

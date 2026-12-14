@@ -1,0 +1,11 @@
+[
+  ["sample", "robust", "ambiguous retry"],
+  ["pending", "handover", "handover"],
+  ["observed", "robust", "robust"],
+  ["restricted", "excluded", "ambiguous retry"],
+  ["short", "horizon", "horizon"],
+  ["denied", "excluded", "excluded"],
+  ["rollback", "ambiguous retry", "robust"],
+  ["wire", "wire", "wire"],
+  ["range", "contract", "contract"]
+]

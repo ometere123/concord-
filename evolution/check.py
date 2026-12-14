@@ -1,0 +1,151 @@
+"""Independent proof interpreter. Shares schema and serialization only."""
+
+from .core import validate, digest, canonical
+
+
+def compatible(m, c, s):
+    if "signal" not in m:
+        return True
+    rows = [{k: v for k, v in r.items() if k != "sha256"} for r in m["signal"]]
+    return rows[c] == rows[s]
+
+
+def check(m, cert):
+    try:
+        validate(m)
+        if (
+            set(cert) != {"schema", "digest", "root"}
+            or cert["schema"] != "policy/1"
+            or cert["digest"] != digest(m)
+        ):
+            return False
+        n = cert["root"]
+        c = s = int(m["reverse"])
+        prior = s
+        for step in range(3):
+            if m["horizon"] < 2 * step + 1 or canonical(n["pair"]) != canonical(
+                [c + 1, s + 1]
+            ):
+                return False
+            x, y = m["clients"][c], m["servers"][s]
+            if (
+                not compatible(m, c, s)
+                or (x["unit"], x["wire"]) != (y["unit"], y["wire"])
+                or x["max"] > y["max"]
+            ):
+                return False
+            incoming = "transfer" in m and prior != s
+            if incoming and canonical(n["pendingFrom"]) != canonical(prior + 1):
+                return False
+            groups = {}
+            for done in [0, 1]:
+                obs = (
+                    ("committed" if done else "absent") if m["observe"] else "ambiguous"
+                )
+                groups.setdefault(obs, []).append(done)
+            if set(n["observations"]) != set(groups):
+                return False
+            for key, states in groups.items():
+                row = n["observations"][key]
+                if set(row) != {"action", "worlds"} or canonical(
+                    row["worlds"]
+                ) != canonical(states):
+                    return False
+                if 0 in states and row["action"] != "retry":
+                    return False
+                if 1 in states and row["action"] != "skip":
+                    if (
+                        row["action"] != "retry"
+                        or not y["durable"]
+                        or (
+                            incoming
+                            and not (
+                                m["transfer"]
+                                and m["servers"][prior]["durable"]
+                                and m["servers"][prior]["attempt"] == y["attempt"]
+                            )
+                        )
+                        or (x["fresh"] and y["attempt"])
+                    ):
+                        return False
+            if set(n) != {"pair", "observations", "move"} | (
+                {"pendingFrom"} if incoming else set()
+            ) | ({"next"} if step < 2 else set()):
+                return False
+            prior = s
+            move = n["move"]
+            if step == 2:
+                return move == "finish" and c == s == 1 - int(m["reverse"])
+            if move == "client" and (step or m["allowC"]):
+                c = 1 - c
+            elif move == "server" and (step or m["allowS"]):
+                s = 1 - s
+            else:
+                return False
+            n = n["next"]
+    except (ValueError, KeyError, TypeError, RecursionError):
+        return False
+
+
+def replay(m, w):
+    try:
+        validate(m)
+        i, j = w["pair"]
+        if i not in (1, 2) or j not in (1, 2):
+            return False
+        old = 1 + int(m["reverse"])
+        if (i, j) != (old, old) and not (
+            (i != old and m["allowC"]) or (j != old and m["allowS"])
+        ):
+            return False
+        x, y = m["clients"][i - 1], m["servers"][j - 1]
+        if (
+            not compatible(m, i - 1, j - 1)
+            or x["wire"] != y["wire"]
+            or x["unit"] != y["unit"]
+            or x["max"] > y["max"]
+        ):
+            return False
+        pending = w.get("property") == "pending effect survives server replacement"
+        if pending:
+            if (
+                "transfer" not in m
+                or j == old
+                or not m["allowS" if i == old else "allowC"]
+            ):
+                return False
+            previous = m["servers"][old - 1]
+            if (
+                m["transfer"]
+                and previous["durable"]
+                and previous["attempt"] == y["attempt"]
+            ):
+                return False
+            for k in (old, i):
+                client = m["clients"][k - 1]
+                if (
+                    not compatible(m, k - 1, old - 1)
+                    or client["wire"] != previous["wire"]
+                    or client["max"] > previous["max"]
+                    or client["unit"] != previous["unit"]
+                ):
+                    return False
+        elif y["durable"] and (not y["attempt"] or not x["fresh"]):
+            return False
+        expected = dict(
+            pair=[int(i), int(j)],
+            request=42,
+            property="exactly one effect under blind retry",
+            events=[
+                ["receive 100", 0],
+                ["commit", 1],
+                ["interrupt before reply", 1],
+                ["retry 101" if x["fresh"] else "retry 100", 2],
+            ],
+        )
+        if pending:
+            expected["property"] = "pending effect survives server replacement"
+            expected["events"].insert(3, [f"replace S{old} with S{j}", 1])
+        return canonical(expected) == canonical(w)
+    except (KeyError, TypeError, ValueError, RecursionError, AttributeError):
+        return False

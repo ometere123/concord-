@@ -1,0 +1,13 @@
+test_blind_retry (test_oracle.ReferenceCases.test_blind_retry) ... ok
+test_blind_skip (test_oracle.ReferenceCases.test_blind_skip) ... ok
+test_homogeneous (test_oracle.ReferenceCases.test_homogeneous) ... ok
+test_incomplete_policy (test_oracle.ReferenceCases.test_incomplete_policy) ... ok
+test_mixed_duplicate (test_oracle.ReferenceCases.test_mixed_duplicate) ... ok
+test_observation_policy (test_oracle.ReferenceCases.test_observation_policy) ... ok
+test_order (test_oracle.ReferenceCases.test_order) ... ok
+test_other_mixed (test_oracle.ReferenceCases.test_other_mixed) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

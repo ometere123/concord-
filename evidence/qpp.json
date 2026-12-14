@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "digest": "04ae5b1ba89199a37883762b2e2238a84c9645259c8b89e930e7dcc950cf5c30",
+  "initial": [
+    1,
+    1
+  ],
+  "horizon": 5,
+  "pairs": [
+    {
+      "pair": [
+        1,
+        1
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 2
+    },
+    {
+      "pair": [
+        2,
+        1
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    },
+    {
+      "pair": [
+        2,
+        2
+      ],
+      "wire": true,
+      "contract": true,
+      "retryEffects": 1
+    }
+  ],
+  "witness": {
+    "pair": [
+      1,
+      2
+    ],
+    "request": 42,
+    "property": "exactly one effect under blind retry",
+    "events": [
+      [
+        "receive 100",
+        0
+      ],
+      [
+        "commit",
+        1
+      ],
+      [
+        "interrupt before reply",
+        1
+      ],
+      [
+        "retry 101",
+        2
+      ]
+    ]
+  },
+  "certificate": {
+    "schema": "policy/1",
+    "digest": "04ae5b1ba89199a37883762b2e2238a84c9645259c8b89e930e7dcc950cf5c30",
+    "root": {
+      "pair": [
+        1,
+        1
+      ],
+      "observations": {
+        "ambiguous": {
+          "worlds": [
+            0,
+            1
+          ],
+          "action": "retry"
+        }
+      },
+      "move": "client",
+      "next": {
+        "pair": [
+          2,
+          1
+        ],
+        "observations": {
+          "ambiguous": {
+            "worlds": [
+              0,
+              1
+            ],
+            "action": "retry"
+          }
+        },
+        "move": "server",
+        "next": {
+          "pair": [
+            2,
+            2
+          ],
+          "observations": {
+            "ambiguous": {
+              "worlds": [
+                0,
+                1
+              ],
+              "action": "retry"
+            }
+          },
+          "move": "finish"
+        }
+      }
+    }
+  },
+  "checked": true,
+  "replayed": true,
+  "model": {
+    "schema": "concord/1",
+    "operation": "increment",
+    "source": "Synthetic \u00b7 request 42",
+    "endpoint": "/dev/meter",
+    "clients": [
+      {
+        "wire": "u32le",
+        "unit": "count",
+        "max": 10,
+        "fresh": true
+      },
+      {
+        "wire": "u32le",
+        "unit": "count",
+        "max": 10,
+        "fresh": false
+      }
+    ],
+    "servers": [
+      {
+        "wire": "u32le",
+        "unit": "count",
+        "max": 10,
+        "attempt": false,
+        "durable": true
+      },
+      {
+        "wire": "u32le",
+        "unit": "count",
+        "max": 10,
+        "attempt": true,
+        "durable": true
+      }
+    ],
+    "observe": false,
+    "reverse": false,
+    "allowC": true,
+    "allowS": true,
+    "horizon": 5,
+    "signal": [
+      {
+        "path": "Vehicle/Speed",
+        "sha256": "f082916d52999c93d0c39c66fe0e0349705fdb7b0872c11d46cc837aca3c0421",
+        "kind": "sensor",
+        "unit": "km/h",
+        "datatype": "float"
+      },
+      {
+        "path": "Vehicle/Speed",
+        "sha256": "f082916d52999c93d0c39c66fe0e0349705fdb7b0872c11d46cc837aca3c0421",
+        "kind": "sensor",
+        "unit": "km/h",
+        "datatype": "float"
+      }
+    ]
+  }
+}

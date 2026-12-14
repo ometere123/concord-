@@ -1,0 +1,30 @@
+{
+  "name": "concord-qnx-web",
+  "version": "0.2.0",
+  "description": "",
+  "scripts": {
+    "test": "npm run build",
+    "build": "node assets.mjs && tsc --noEmit && vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "pyodide": "0.27.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  },
+  "devDependencies": {
+    "prettier": "3.5.3"
+  },
+  "private": true,
+  "repository": "https://github.com/ometere123/concord-.git"
+}

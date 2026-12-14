@@ -1,0 +1,42 @@
+{
+  "schema": "concord/1",
+  "operation": "increment",
+  "source": "Synthetic \u00b7 pending server handover",
+  "endpoint": "/dev/meter",
+  "clients": [
+    {
+      "wire": "u32le",
+      "unit": "count",
+      "max": 10,
+      "fresh": false
+    },
+    {
+      "wire": "u32le",
+      "unit": "count",
+      "max": 10,
+      "fresh": false
+    }
+  ],
+  "servers": [
+    {
+      "wire": "u32le",
+      "unit": "count",
+      "max": 10,
+      "attempt": false,
+      "durable": true
+    },
+    {
+      "wire": "u32le",
+      "unit": "count",
+      "max": 10,
+      "attempt": true,
+      "durable": true
+    }
+  ],
+  "observe": false,
+  "reverse": false,
+  "allowC": true,
+  "allowS": true,
+  "horizon": 5,
+  "transfer": true
+}

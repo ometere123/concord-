@@ -1,0 +1,234 @@
+[
+  {
+    "path": "evidence/REPORT.md",
+    "sha256": "c98a016d8dd060fd22dc8672b0950f2ddbf453d77cb33747f40d318e4d19291b",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/SOURCES.md",
+    "sha256": "adc1efed4a69b14ee6f792663b35812eda078a39649f981b2d8b967ba0ec6b10",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/browser.txt",
+    "sha256": "72cb8aec9c4117ec4f807ceca9c4e56d71643f6a3a149dfffd459f79f82320a0",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/catalogs.jsonl",
+    "sha256": "99cce741ccb93ebd6540895a87f1613d89f429e830f824287e76f151153f669f",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/freeze",
+    "sha256": "35f6a9000228279a73421b19aa42ba03ed0870fb0b0bf87ffeb4eb82b6f30306",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/frozen.jsonl",
+    "sha256": "657771a8308b1542f2b305a6dc5eeb4740de5decf3a2b4cd82fa242f1bf91bb0",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/heldout.jsonl",
+    "sha256": "eb8d1ef3521362750aa565c81cc53967a2ed60e1fc15cc5836b3e282fd98e6b3",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/metrics.txt",
+    "sha256": "30a59d3d62eb37253bf4dc8cffa389652c30fa13a786d7815f3d83767f0db8f2",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/network",
+    "sha256": "e0bc3295d049aa57633e069183efd2e688628aec477df14ee1320347960fc722",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/pending.json",
+    "sha256": "1867e4461a2b46e47a5b46760c4026a86cdae525e6f7fc4e2b653cc745deb3ce",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/pins",
+    "sha256": "0887d2c36a4764d1101dbcb7a7f207a344b5749aad8f4c4e07675bc0cdb49664",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/qpp.json",
+    "sha256": "684b96a56fe496b02a891a9e8c23322806e961b2656662ed019d97efd279f03b",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/results.jsonl",
+    "sha256": "a5a8653e49901544c62ad4d1811d19da5a2583e38420d9b5936db64990443ec5",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "evidence/retry.json",
+    "sha256": "f1b60d2aaa7ee5d9f6f04d107817b10546de0876b0b5a8222dc1e0d438f20745",
+    "source": "host",
+    "command": "See JUDGES.md and evidence/SOURCES.md",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/SUBMISSION.md",
+    "sha256": "2c377fb701187904f2affb0720d50acc12a02c7c63a58aeef52dfd81e703f6b0",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/capture.py",
+    "sha256": "406bb2f63cb309ecb95e5d3ef2592f7cc63e37a836da9b33f5664f26f6fdf39d",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/demo.srt",
+    "sha256": "ae33c9a567bf193643b40978bfa33e26fa58d88c95ad166f88aaaab5aee13126",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/Counterexamples.png",
+    "sha256": "772d5c34593678d5a3dfc24e482a5ea1b1a182dfca1b5ecbb0a416a77771a4fb",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/Evidence.png",
+    "sha256": "6936d85354e85d600035b6a3160078b0d0c44ed1923fd7749a329eb6f90bb285",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/Interactions.png",
+    "sha256": "5df49258e1b2d54f064efa45d968e8f9e5761a221127fccbee19c96df1fa584b",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/Overview.png",
+    "sha256": "72f4a90166058280c5627c7b883b0002dcd983f053229e278144c77eaf8018d2",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/Transitions.png",
+    "sha256": "66efc9db9700a9f6107a612c084e9bd04a9856c873cc7352560e76d7995e9ea1",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/home1440.png",
+    "sha256": "e8b997afadd4796cc2e7ec9e53eef3b68bdc77b9baae375f3fd438fdd1f03c43",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/home390.png",
+    "sha256": "4084206a5bb351139e373279fd93b599810ac931a4700e6cae50ba2c77c035ba",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/screens/home768.png",
+    "sha256": "4d0571fd9278d9900162f6ffc944ed0dd2babf922e5e4209e025668da7d4a374",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "media/thumbnail.png",
+    "sha256": "e63053f43aed18754dfde680ce062b6f9cfbc09d263f5e64f099f66c786269fc",
+    "source": "capture",
+    "command": "python media/capture.py and python -m evolution.browser_test",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "artifacts/Concord.mp4",
+    "sha256": "606648d4b06dc281074f8197ff2d353f41db1c2871214298141441214bb22827",
+    "source": "local package",
+    "command": "pip wheel --no-deps . or zip of web/dist or media/capture.py",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "artifacts/concord-static.zip",
+    "sha256": "032e9424befd737c4cb6b4698ecd664b1f6bda38dc5c3f2c079c57c8bdb64ed8",
+    "source": "local package",
+    "command": "pip wheel --no-deps . or zip of web/dist or media/capture.py",
+    "run": "cloud-01",
+    "status": "recorded"
+  },
+  {
+    "path": "artifacts/concord_evolution-0.1.0-py3-none-any.whl",
+    "sha256": "c3164cf47dd5059a176d335588a3189d31b97835a46ddc6614a8057ce998719e",
+    "source": "local package",
+    "command": "pip wheel --no-deps . or zip of web/dist or media/capture.py",
+    "run": "cloud-01",
+    "status": "recorded"
+  }
+]
