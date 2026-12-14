@@ -18,3 +18,9 @@ python -m evolution.preview
 Visit http://127.0.0.1:4243/codelab. The synthetic example passes with a client-first release, but a server-first blind retry duplicates an effect. QPP signal metadata is extracted separately. No native QNX execution or system safety guarantee.
 
 ![Workbench](media/screens/Counterexamples.png)
+
+## Concord 0.2
+
+Compare both upgrade or rollback orders under Transitions. Export a winning policy or a bounded loss proof and recheck it independently using `concord MODEL --check PROOF`. The model and proof remain on the host.
+
+Development and releases use only [main](https://github.com/ometere123/concord-/tree/main). The deploy build verifies the Netlify-provided source URL, branch and production context before installing dependencies. [Deployment and submission checklist](media/SUBMISSION.md).

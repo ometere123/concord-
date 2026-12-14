@@ -4,3 +4,10 @@ Oracle hashes in evidence/freeze. python -m evolution.audit on both QPP catalogs
 
 Initial clean build. Installed with Python 3.12.14 in a fresh venv. The wheel also installed with --no-index and validated the sample proof outside the checkout. Frozen hashes verified. Eight seed tests, five game tests, 2048 oracle rows and 128 held-out rows passed. evidence/results.jsonl reproduced byte-for-byte. CLI --check and --replay PASS. --catalog Vehicle/Speed output matched evidence/qpp.json. An early preview launch before dist existed failed. After npm ci --ignore-scripts and npm run build, python -m evolution.preview and python -m evolution.browser_test passed with response headers applied locally. See evidence/browser.txt. ffprobe verified 1440x900 H.264 146.52 seconds. The video captures the build prior to the final CLI replay option and signal metadata validation tightening. Browser parity rerun on clean build.
 
+## 0.2 · standalone public repository
+
+GitHub repository 1497010470 confirmed empty on initialization. Fresh source-only history, main only. Origin https://github.com/ometere123/concord-.git. Push with scripts/push-main.sh after checking the destination. No paid services or credentials used.
+
+python -m unittest discover -s handoff/reference and python -m unittest evolution.test_game passed 8 and 6 tests. python -m evolution.bench verified the frozen 2,176 decisions and independently checked each strategy or loss. python -m evolution.audit reproduced both catalog summaries. Clean clone npm ci --ignore-scripts and npm run build passed. The 0.2 wheel installed offline into an empty virtual environment. Browser checks include both positive and negative proof round trips. The bundled 0.1 movie is historical, the current screenshots show 0.2.
+
+node web/verify-source.test.mjs passed eight production guard cases. Netlify dashboard CONNECT 403 from Cloud. Shared browser initialization failed before opening a tab. No Netlify account changes made. The guard validates Git integration metadata during build and does not itself connect a site. Owner setup is documented in media/SUBMISSION.md. Official rules and QNX documentation remained blocked.
