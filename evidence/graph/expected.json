@@ -1,0 +1,9 @@
+{
+  "bridge": "PASS",
+  "drained-key-change": "PASS",
+  "key-change": "NO_STRATEGY",
+  "observed-recovery": "PASS",
+  "record-loss": "NO_STRATEGY",
+  "rollback": "PASS",
+  "wire-change": "NO_STRATEGY"
+}

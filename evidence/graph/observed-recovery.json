@@ -1,0 +1,134 @@
+{
+  "schema": "concord/graph-1",
+  "components": {
+    "sensor": [
+      "1",
+      "2"
+    ],
+    "gateway": [
+      "1",
+      "2"
+    ],
+    "actuator": [
+      "1",
+      "2"
+    ]
+  },
+  "initial": {
+    "sensor": "1",
+    "gateway": "1",
+    "actuator": "1"
+  },
+  "goal": {
+    "sensor": "2",
+    "gateway": "2",
+    "actuator": "2"
+  },
+  "moves": {
+    "sensor": [
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "gateway": [
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "actuator": [
+      [
+        "1",
+        "2"
+      ]
+    ]
+  },
+  "horizon": 12,
+  "links": [
+    {
+      "id": "reading",
+      "client": "sensor",
+      "server": "gateway",
+      "operation": "increment",
+      "offers": {
+        "1": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "fresh": false
+        },
+        "2": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "fresh": false
+        }
+      },
+      "accepts": {
+        "1": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "key": "logical",
+          "durable": true
+        },
+        "2": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "key": "logical",
+          "durable": true
+        }
+      },
+      "observe": false,
+      "transfer": true
+    },
+    {
+      "id": "setpoint",
+      "client": "gateway",
+      "server": "actuator",
+      "operation": "actuate",
+      "offers": {
+        "1": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "fresh": false
+        },
+        "2": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "fresh": false
+        }
+      },
+      "accepts": {
+        "1": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "key": "logical",
+          "durable": true
+        },
+        "2": {
+          "wire": "u32le",
+          "unit": "count",
+          "min": 0,
+          "max": 10,
+          "key": "logical",
+          "durable": true
+        }
+      },
+      "observe": true,
+      "transfer": false
+    }
+  ]
+}
