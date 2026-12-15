@@ -1,6 +1,7 @@
 {
   "bridge": "PASS",
   "drained-key-change": "PASS",
+  "incompatible-order": "NO_STRATEGY",
   "key-change": "NO_STRATEGY",
   "observed-recovery": "PASS",
   "record-loss": "NO_STRATEGY",
