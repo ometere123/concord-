@@ -1,0 +1,36 @@
+1
+00:00:00,620 --> 00:00:14,017
+Concord searches for compatibility-preserving release sequences.
+
+2
+00:00:14,017 --> 00:00:21,138
+A three-component model runs in the browser using the shared Python engine.
+
+3
+00:00:21,138 --> 00:00:30,140
+Replacing the actuator first can duplicate an effect after interruption.
+
+4
+00:00:30,140 --> 00:00:37,525
+Independent replay recomputes the effect counts from the events.
+
+5
+00:00:37,525 --> 00:00:50,711
+Search finds a compatible release path by moving the gateway before the actuator.
+
+6
+00:00:50,711 --> 00:01:01,217
+The independent checker accepts the exported policy.
+
+7
+00:01:01,217 --> 00:01:11,272
+A corrupted digest fails the check.
+
+8
+00:01:11,272 --> 00:01:21,336
+A second model has no compatible path because the replacement loses the operation record.
+
+9
+00:01:21,336 --> 00:01:28,351
+Reproduce the experiment and inspect its assumptions in the codelab.
+

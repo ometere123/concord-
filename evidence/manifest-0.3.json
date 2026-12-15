@@ -1,0 +1,86 @@
+{
+  "source_commit": "d105f19a6827e49577f3a87b67e34d673e88863d",
+  "reproduction": "JUDGES.md and evidence/ACCEPTANCE.md",
+  "files": [
+    {
+      "path": "evidence/ACCEPTANCE.md",
+      "sha256": "aa996bbbddb72cf2e636c7b1b708a806cf38a06f9c3b1c307695c458d873a653"
+    },
+    {
+      "path": "evidence/COMPETITORS.md",
+      "sha256": "4d270fde45f10e7c56f28e8094841ac6c51e118a3ff1df693b03e786c636b582"
+    },
+    {
+      "path": "evidence/GRAPH_EVALUATION.md",
+      "sha256": "5ff47d4fbe186795be61150cc96cef91b58a4d4c0943e311cf1efe29c7e59eac"
+    },
+    {
+      "path": "evidence/QNX_INTEGRATION.md",
+      "sha256": "e2703bea852e541f566173cb9a6f38ad985a452717b3eee0b554bbc4ab15bc75"
+    },
+    {
+      "path": "evidence/graph-results.json",
+      "sha256": "d6502184dbdd5831ba24884c16e8572655682fa5342466db5b8950ae42676f31"
+    },
+    {
+      "path": "evidence/graph.freeze",
+      "sha256": "c926b6923a1dd7391790279f2d2845a9adca017a713d878a6523127ca5454ad0"
+    },
+    {
+      "path": "evidence/qnx-bsp-devctl.json",
+      "sha256": "ad221758249dff4084f95f238065e61d062b851573b962cfe9f98f8967c76c2c"
+    },
+    {
+      "path": "evidence/qnx-bsp-fan.json",
+      "sha256": "d83a9fddf98b3b6c837b27c23a6294845ce31add0a1b461488290360566bcfe9"
+    },
+    {
+      "path": "evidence/qnx-qpp-pair.json",
+      "sha256": "2d795901d8ad47f4860954cb7fd69c002574a0050f62064afe5eae1ee2e5de20"
+    },
+    {
+      "path": "evidence/qnx-qpp-report.json",
+      "sha256": "9144ce279071aee94f1ee23ca09817af13afb51dcb3cd2d28b83307acf203c10"
+    },
+    {
+      "path": "evidence/qnx-vss-revision.json",
+      "sha256": "e2e8f891dbf938e36afa9063a804989b4f838b92e077be2281500f633a6e39ad"
+    },
+    {
+      "path": "evidence/qnx-weston.json",
+      "sha256": "012f4746751b9a354bb4398daeeeb422d6ef781972333c51716ebab06307db46"
+    },
+    {
+      "path": "media/screens/graph-counterexamples.png",
+      "sha256": "5ab51edbd54bab6f77954fa01b1d6d775d48f91bdf3d25c74084a7066f03bb3a"
+    },
+    {
+      "path": "media/screens/graph-evidence.png",
+      "sha256": "0770d7302b3d5c78a8ce17ef223dd6656f8328ef303b5cb568561ca94f86a09d"
+    },
+    {
+      "path": "media/screens/graph-interactions.png",
+      "sha256": "16878640d48d8849c71494de64855339142e11f1617a267e6b0ca24e2488a47e"
+    },
+    {
+      "path": "media/screens/graph-landing.png",
+      "sha256": "e8b997afadd4796cc2e7ec9e53eef3b68bdc77b9baae375f3fd438fdd1f03c43"
+    },
+    {
+      "path": "media/screens/graph-transitions.png",
+      "sha256": "6b28f3577332b95c0e14a26abae4b22c1585b26bb91edffe10d7a0b5a5d6deeb"
+    },
+    {
+      "path": "media/thumbnail-0.3.png",
+      "sha256": "e63053f43aed18754dfde680ce062b6f9cfbc09d263f5e64f099f66c786269fc"
+    },
+    {
+      "path": "media/concord-0.3.mp4",
+      "sha256": "f9ce81af995f7ddf5f33b67e8bb327dfb3c9157945556ef3c6c8ff54b7008fdd"
+    },
+    {
+      "path": "media/concord-0.3.srt",
+      "sha256": "37fd0726e042999ab4cdab2b2a81213e2f6ad7372610912f3f3d96fddac8980d"
+    }
+  ]
+}
