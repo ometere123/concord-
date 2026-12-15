@@ -1,0 +1,441 @@
+{
+  "frozen": {
+    "bridge": {
+      "verdict": "PASS",
+      "witness": null,
+      "stats": {
+        "states": 5,
+        "transitions": 8,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": true,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": true
+      }
+    },
+    "drained-key-change": {
+      "verdict": "PASS",
+      "witness": {
+        "path": [
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "1"
+          },
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "2"
+          }
+        ],
+        "failure": [
+          "setpoint",
+          "steady",
+          "ambiguous commit"
+        ],
+        "events": [
+          "receive",
+          "commit",
+          "interruption",
+          "retry",
+          "commit"
+        ],
+        "effects": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "stats": {
+        "states": 4,
+        "transitions": 6,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": true,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": false
+      }
+    },
+    "incompatible-order": {
+      "verdict": "NO_STRATEGY",
+      "witness": {
+        "path": [
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "1"
+          },
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "2"
+          }
+        ],
+        "failure": [
+          "setpoint",
+          "steady",
+          "ambiguous commit"
+        ],
+        "events": [
+          "receive",
+          "commit",
+          "interruption",
+          "retry",
+          "commit"
+        ],
+        "effects": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "stats": {
+        "states": 2,
+        "transitions": 5,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": true,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": false
+      }
+    },
+    "key-change": {
+      "verdict": "NO_STRATEGY",
+      "witness": {
+        "path": [
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "1"
+          },
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "2"
+          }
+        ],
+        "failure": [
+          "setpoint",
+          "steady",
+          "ambiguous commit"
+        ],
+        "events": [
+          "receive",
+          "commit",
+          "interruption",
+          "retry",
+          "commit"
+        ],
+        "effects": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "stats": {
+        "states": 2,
+        "transitions": 5,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": false,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": false
+      }
+    },
+    "observed-recovery": {
+      "verdict": "PASS",
+      "witness": null,
+      "stats": {
+        "states": 4,
+        "transitions": 6,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": true,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": true
+      }
+    },
+    "record-loss": {
+      "verdict": "NO_STRATEGY",
+      "witness": {
+        "path": [
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "1"
+          },
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "2"
+          }
+        ],
+        "failure": [
+          "setpoint",
+          "pending",
+          "ambiguous commit"
+        ],
+        "events": [
+          "receive",
+          "commit",
+          "interruption",
+          "retry",
+          "commit"
+        ],
+        "effects": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "stats": {
+        "states": 4,
+        "transitions": 8,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": false,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": true
+      }
+    },
+    "rollback": {
+      "verdict": "PASS",
+      "witness": {
+        "path": [
+          {
+            "sensor": "2",
+            "gateway": "2",
+            "actuator": "2"
+          },
+          {
+            "sensor": "2",
+            "gateway": "1",
+            "actuator": "2"
+          }
+        ],
+        "failure": [
+          "setpoint",
+          "steady",
+          "ambiguous commit"
+        ],
+        "events": [
+          "receive",
+          "commit",
+          "interruption",
+          "retry",
+          "commit"
+        ],
+        "effects": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "stats": {
+        "states": 4,
+        "transitions": 6,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": true,
+        "semantics": true,
+        "lifecycle": true,
+        "version": true,
+        "endpoints": true,
+        "stationary_pairs": false
+      }
+    },
+    "wire-change": {
+      "verdict": "NO_STRATEGY",
+      "witness": {
+        "path": [
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "1"
+          },
+          {
+            "sensor": "1",
+            "gateway": "1",
+            "actuator": "2"
+          }
+        ],
+        "failure": [
+          "setpoint",
+          "steady",
+          "ambiguous commit"
+        ],
+        "events": [
+          "receive",
+          "commit",
+          "interruption",
+          "retry",
+          "commit"
+        ],
+        "effects": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "stats": {
+        "states": 2,
+        "transitions": 5,
+        "horizon": 12
+      },
+      "baseline_accepts": {
+        "representation": false,
+        "semantics": true,
+        "lifecycle": true,
+        "version": true,
+        "endpoints": false,
+        "stationary_pairs": false
+      }
+    }
+  },
+  "mutations": {
+    "lost_observation": {
+      "compared": 1,
+      "changed_verdict": 1
+    },
+    "disabled_transfer": {
+      "compared": 1,
+      "changed_verdict": 1
+    },
+    "wire_width": {
+      "compared": 4,
+      "changed_verdict": 4
+    },
+    "value_range": {
+      "compared": 4,
+      "changed_verdict": 4
+    },
+    "value_unit": {
+      "compared": 4,
+      "changed_verdict": 4
+    },
+    "forgotten_record": {
+      "compared": 4,
+      "changed_verdict": 2
+    },
+    "new_attempt": {
+      "compared": 4,
+      "changed_verdict": 0
+    },
+    "changed_key": {
+      "compared": 4,
+      "changed_verdict": 2
+    }
+  },
+  "properties": {
+    "cases": 64,
+    "tamper_rejected": 85,
+    "witness_tamper_rejected": 51
+  },
+  "scaling": [
+    {
+      "components": 3,
+      "horizon": 3,
+      "status": "PASS",
+      "seconds": 0.000133,
+      "stats": {
+        "states": 4,
+        "transitions": 6,
+        "horizon": 3
+      },
+      "reason": null
+    },
+    {
+      "components": 3,
+      "horizon": 2,
+      "status": "NO_STRATEGY",
+      "seconds": 0.000142,
+      "stats": {
+        "states": 7,
+        "transitions": 9,
+        "horizon": 2
+      },
+      "reason": null
+    },
+    {
+      "components": 5,
+      "horizon": 5,
+      "status": "PASS",
+      "seconds": 0.000349,
+      "stats": {
+        "states": 6,
+        "transitions": 15,
+        "horizon": 5
+      },
+      "reason": null
+    },
+    {
+      "components": 5,
+      "horizon": 4,
+      "status": "NO_STRATEGY",
+      "seconds": 0.001639,
+      "stats": {
+        "states": 31,
+        "transitions": 75,
+        "horizon": 4
+      },
+      "reason": null
+    },
+    {
+      "components": 8,
+      "horizon": 8,
+      "status": "PASS",
+      "seconds": 0.000749,
+      "stats": {
+        "states": 9,
+        "transitions": 36,
+        "horizon": 8
+      },
+      "reason": null
+    },
+    {
+      "components": 8,
+      "horizon": 7,
+      "status": "UNKNOWN",
+      "seconds": 0.094804,
+      "stats": null,
+      "reason": "Proof exceeds the 64 KiB certificate limit"
+    }
+  ]
+}

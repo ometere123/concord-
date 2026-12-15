@@ -28,8 +28,10 @@ jobs:
       - run: |
           sha256sum -c evidence/freeze
           python -m unittest discover -s handoff/reference
-          python -m unittest evolution.test_game
+          python -m unittest discover -s evolution -t .
           python -m evolution.bench
+          sha256sum -c evidence/graph.freeze
+          python -m evolution.graph_bench
           git diff --exit-code evidence/results.jsonl
       - run: node web/verify-source.test.mjs
       - run: cd web && npm ci --ignore-scripts && npm run build
@@ -37,3 +39,4 @@ jobs:
           python -m evolution.preview &
           trap 'kill $!' EXIT
           python -m evolution.browser_test
+          PYTHONPATH=. python web/graph_browser_test.py

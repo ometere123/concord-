@@ -1,4 +1,4 @@
-import { mkdirSync, copyFileSync } from "node:fs";
+import { mkdirSync, copyFileSync, readdirSync, writeFileSync } from "node:fs";
 mkdirSync("public/py", { recursive: true });
 for (const f of [
   "pyodide.mjs",
@@ -8,8 +8,11 @@ for (const f of [
   "pyodide-lock.json",
 ])
   copyFileSync("node_modules/pyodide/" + f, "public/py/" + f);
-for (const f of ["core", "catalog", "check", "run", "__init__"])
-  copyFileSync("../evolution/" + f + ".py", "public/py/" + f + ".py");
+const modules = readdirSync("../evolution").filter((name) =>
+  /^(core|catalog|check|run|__init__|graph|graphcheck|qnx)\.py$/.test(name),
+);
+for (const f of modules) copyFileSync("../evolution/" + f, "public/py/" + f);
+writeFileSync("public/py/modules.json", JSON.stringify(modules));
 copyFileSync("worker.js", "public/worker.js");
 mkdirSync("public/licenses", { recursive: true });
 for (const pkg of [

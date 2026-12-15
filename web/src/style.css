@@ -371,3 +371,33 @@ pre {
   font-weight: 700;
   text-decoration: underline;
 }
+
+.graph-field {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.45rem 0;
+  flex-wrap: wrap;
+}
+.graph-field input:not([type="checkbox"]) {
+  min-width: 0;
+  max-width: 100%;
+}
+.edit-row {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.5rem 0;
+}
+.edit-row fieldset {
+  flex: 1;
+}
+.graph-editor fieldset {
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+}
+.graph-editor legend {
+  font-weight: 600;
+}

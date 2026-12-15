@@ -1,0 +1,146 @@
+{
+  "schema": "concord/graph-1",
+  "components": {
+    "publisher": [
+      "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+      "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+    ],
+    "qpp": [
+      "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+      "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+    ]
+  },
+  "initial": {
+    "publisher": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+    "qpp": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8"
+  },
+  "goal": {
+    "publisher": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8",
+    "qpp": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+  },
+  "moves": {
+    "publisher": [
+      [
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+      ]
+    ],
+    "qpp": [
+      [
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+      ]
+    ]
+  },
+  "horizon": 8,
+  "links": [
+    {
+      "id": "front-volume",
+      "client": "publisher",
+      "server": "qpp",
+      "operation": "actuate",
+      "offers": {
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8": {
+          "fresh": false,
+          "wire": "qpp-control-u8:Vehicle/Cabin/AudioZone/Front/Volume",
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8": {
+          "fresh": false,
+          "wire": "qpp-control-u8:Vehicle/Cabin/AudioZone/Front/Volume",
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "accepts": {
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8": {
+          "durable": true,
+          "key": "logical",
+          "wire": "qpp-control-u8:Vehicle/Cabin/AudioZone/Front/Volume",
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8": {
+          "durable": true,
+          "key": "logical",
+          "wire": "qpp-control-u8:Vehicle/Cabin/AudioZone/Front/Volume",
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        }
+      },
+      "observe": false,
+      "transfer": true,
+      "provenance": {
+        "catalogs": {
+          "offers": {
+            "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8": {
+              "file": "signal-framework/signal-service/etc/signal_catalog.json",
+              "revision": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+              "sha256": "f082916d52999c93d0c39c66fe0e0349705fdb7b0872c11d46cc837aca3c0421",
+              "locator": "uuid",
+              "line": 1087,
+              "url": "https://github.com/qnx/qnx-posix-publish-subscribe/blob/535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8/signal-framework/signal-service/etc/signal_catalog.json#L1087",
+              "kind": "extracted",
+              "uuid": "549669246fe8518ca154a011f320a622",
+              "path": "Vehicle/Cabin/AudioZone/Front/Volume"
+            },
+            "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8": {
+              "file": "signal-framework/signal-service/etc/signal_catalog.json",
+              "revision": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8",
+              "sha256": "f082916d52999c93d0c39c66fe0e0349705fdb7b0872c11d46cc837aca3c0421",
+              "locator": "uuid",
+              "line": 1087,
+              "url": "https://github.com/qnx/qnx-posix-publish-subscribe/blob/b5ca892f37464bea4ff88db3fdbbb2cc651da6a8/signal-framework/signal-service/etc/signal_catalog.json#L1087",
+              "kind": "extracted",
+              "uuid": "549669246fe8518ca154a011f320a622",
+              "path": "Vehicle/Cabin/AudioZone/Front/Volume"
+            }
+          },
+          "accepts": {
+            "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8": {
+              "file": "signal-framework/signal-service/etc/signal_catalog.json",
+              "revision": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+              "sha256": "f082916d52999c93d0c39c66fe0e0349705fdb7b0872c11d46cc837aca3c0421",
+              "locator": "uuid",
+              "line": 1087,
+              "url": "https://github.com/qnx/qnx-posix-publish-subscribe/blob/535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8/signal-framework/signal-service/etc/signal_catalog.json#L1087",
+              "kind": "extracted",
+              "uuid": "549669246fe8518ca154a011f320a622",
+              "path": "Vehicle/Cabin/AudioZone/Front/Volume"
+            },
+            "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8": {
+              "file": "signal-framework/signal-service/etc/signal_catalog.json",
+              "revision": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8",
+              "sha256": "f082916d52999c93d0c39c66fe0e0349705fdb7b0872c11d46cc837aca3c0421",
+              "locator": "uuid",
+              "line": 1087,
+              "url": "https://github.com/qnx/qnx-posix-publish-subscribe/blob/b5ca892f37464bea4ff88db3fdbbb2cc651da6a8/signal-framework/signal-service/etc/signal_catalog.json#L1087",
+              "kind": "extracted",
+              "uuid": "549669246fe8518ca154a011f320a622",
+              "path": "Vehicle/Cabin/AudioZone/Front/Volume"
+            }
+          }
+        },
+        "request_lifecycle": "declared",
+        "implementation": {
+          "hashes": {
+            "qpp/value.c": "8b2b63c0476c9cfe402636e2e78e0fc9d35c5019cd4a8f41995df07ed6674237",
+            "qpp/catalog.c": "e1b9ce8417c3a88ac1e1e2b93ad09862edd1c868f460b2b70f33e20758aca227",
+            "qpp/iowrite.c": "eb576385e50fc8a25539f8c8e8950ba00dee225832f12b41b55472870a6596ff"
+          },
+          "revision": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8",
+          "sources": [
+            "qpp/value.c:68",
+            "qpp/catalog.c:275",
+            "qpp/iowrite.c:53"
+          ]
+        }
+      }
+    }
+  ]
+}

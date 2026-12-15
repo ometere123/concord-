@@ -7,6 +7,11 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
+import { graphSample, GraphEditor } from "./Graph";
+import qppGraph from "../../evidence/qnx-qpp-pair.json";
+import drained from "../../evidence/graph/drained-key-change.json";
+import keyChange from "../../evidence/graph/key-change.json";
+import observedRecovery from "../../evidence/graph/observed-recovery.json";
 const repo = "https://github.com/ometere123/concord-";
 const root = "/workbench";
 const pages = [
@@ -21,7 +26,7 @@ const fmt = (x: any) => JSON.stringify(x, null, 2);
 function save(x: any, name: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([fmt(x)], { type: "application/json" }),
+    new Blob([JSON.stringify(x)], { type: "application/json" }),
   );
   a.download = name + ".json";
   a.click();
@@ -172,6 +177,8 @@ function App() {
     function finish(data: any) {
       if (worker.current !== w) return;
       wait(false);
+      w.terminate();
+      worker.current = null;
       if (data.modelInput) {
         set(data.modelInput);
         delete data.modelInput;
@@ -200,7 +207,7 @@ function App() {
             if (!file) return;
             try {
               if (file.size > 65536) throw Error("64 KiB limit");
-              const raw = new TextDecoder("utf-8", { fatal: true }).decode(
+              const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
                 await file.arrayBuffer(),
               );
               if (policy) run(raw);
@@ -318,7 +325,166 @@ function App() {
         : "No runs in this session."}
     </>
   );
+  function graphPanel() {
+    const proof = r?.certificate ?? r?.loss;
+    if (index === 0)
+      return (
+        <>
+          <div className="actions">
+            {upload()}
+            <label>
+              Graph example{" "}
+              <select
+                defaultValue=""
+                onChange={(e) => {
+                  const examples = [
+                    graphSample,
+                    keyChange,
+                    observedRecovery,
+                    drained,
+                    qppGraph,
+                  ];
+                  if (e.target.value)
+                    reset(examples[Number(e.target.value) - 1]);
+                  e.target.value = "";
+                }}
+              >
+                <option value="">Select a fixture</option>
+                <option value="1">Persistent record loss</option>
+                <option value="2">Key scheme change</option>
+                <option value="3">Observable recovery</option>
+                <option value="4">Drained key change</option>
+                <option value="5">QPP catalog revision pair</option>
+              </select>
+            </label>
+            <button onClick={() => save(m, "graph-model")}>Export model</button>
+            <button onClick={() => reset(sample)}>Open original sample</button>
+          </div>
+          <GraphEditor model={m} change={reset} />
+        </>
+      );
+    if (index === 1)
+      return (
+        <>
+          <h2>Communication dependencies</h2>
+          {m.links.map((edge: any, i: number) => (
+            <details key={i}>
+              <summary>
+                {edge.client} → {edge.server} / {edge.operation}
+              </summary>
+              {Object.entries(edge.provenance?.catalogs ?? {}).flatMap(
+                ([side, versions]: any) =>
+                  Object.entries(versions ?? {})
+                    .filter(
+                      ([, fact]: any) =>
+                        fact &&
+                        typeof fact.path === "string" &&
+                        Number.isInteger(fact.line),
+                    )
+                    .map(([revision, fact]: any) => (
+                      <p key={side + revision}>
+                        Declared provenance · {side} · {fact.path} ·{" "}
+                        <a
+                          href={
+                            "https://github.com/qnx/qnx-posix-publish-subscribe/blob/" +
+                            encodeURIComponent(revision) +
+                            "/signal-framework/signal-service/etc/signal_catalog.json#L" +
+                            Number(fact.line)
+                          }
+                        >
+                          Catalog line {fact.line}
+                        </a>
+                      </p>
+                    )),
+              )}
+              <pre>{fmt(edge)}</pre>
+            </details>
+          ))}
+        </>
+      );
+    if (!r?.digest) return <p>Run verification to inspect this view.</p>;
+    if (index === 2)
+      return (
+        <>
+          <h2>Release transitions</h2>
+          <p>
+            {r.certificate ? "Verified strategy" : "Bounded loss"} ·{" "}
+            {Object.keys(proof?.nodes ?? {}).length} proof states
+          </p>
+          {Object.entries(proof?.nodes ?? {})
+            .slice(0, 100)
+            .map(([id, node]: any) => (
+              <details key={id}>
+                <summary>
+                  {id} · {JSON.stringify(node.state ?? {})}
+                </summary>
+                <pre>{fmt(node)}</pre>
+              </details>
+            ))}
+          {Object.keys(proof?.nodes ?? {}).length > 100 && (
+            <p>
+              The first 100 states are shown. Export the proof to inspect all
+              states.
+            </p>
+          )}
+        </>
+      );
+    if (index === 3)
+      return (
+        <>
+          <h2>Counterexample</h2>
+          {r.witness ? (
+            <>
+              <p>Independent replay · {r.replayed ? "PASS" : "Unavailable"}</p>
+              <ol>
+                {r.witness.path?.map((state: any, i: number) => (
+                  <li key={i}>
+                    <code>{JSON.stringify(state)}</code>
+                  </li>
+                ))}
+              </ol>
+              {r.witness.events && (
+                <ol>
+                  {r.witness.events.map((event: string, i: number) => (
+                    <li key={i}>
+                      {event} · effects {r.witness.effects?.[i]}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p>Failure · {r.witness.failure?.join(" / ")}</p>
+              <pre>{fmt(r.witness)}</pre>
+            </>
+          ) : (
+            <p>No counterexample included in this report.</p>
+          )}
+        </>
+      );
+    return (
+      <>
+        <h2>Verification evidence</h2>
+        <p>
+          Independent check · {r.checked ? "PASS" : "Unavailable"} / Uploaded
+          proof ·{" "}
+          {r.uploaded === undefined ? "None" : r.uploaded ? "PASS" : "FAIL"}
+        </p>
+        <div className="actions">
+          {upload(true)}
+          {proof && (
+            <button onClick={() => save(proof, "graph-proof")}>
+              Export proof
+            </button>
+          )}
+          <button onClick={() => save(r, "graph-report")}>Export report</button>
+        </div>
+        <pre>
+          {fmt({ digest: r.digest, stats: r.stats, horizon: m.horizon })}
+        </pre>
+      </>
+    );
+  }
   function panel() {
+    if (m.schema === "concord/graph-1") return graphPanel();
     if (index === 0) return overview;
     if (!valid)
       return (
@@ -589,6 +755,11 @@ function App() {
             <small>Local session　 /　 Host model</small>
             <h1>Release workbench</h1>
             <nav>{pages.map((p, i) => link(urls[i], p))}</nav>
+            {m.schema !== "concord/graph-1" && (
+              <button onClick={() => reset(graphSample)}>
+                Open graph editor
+              </button>
+            )}
             <div className="toolbar">
               <b aria-live="polite">
                 <span>Policy · </span>
@@ -620,7 +791,29 @@ function App() {
           <section className="work">
             {path === "/codelab" ? (
               <>
-                <h1>One request, two effects</h1>
+                <h1>Check a mixed-version release</h1>
+                <ol>
+                  <li>
+                    Open the graph editor and choose Drained key change. Run
+                    verification.
+                  </li>
+                  <li>
+                    In Counterexamples, follow the mixed-version transition to
+                    the duplicated effect. Compare it with the verified strategy
+                    in Transitions.
+                  </li>
+                  <li>
+                    Open Evidence, export the proof, and select Check proof to
+                    verify it against the current model.
+                  </li>
+                  <li>
+                    Choose QPP catalog revision pair. Inspect the catalog
+                    revisions and source locations under Interactions. Run to
+                    check the source-derived range and encoding alongside the
+                    declared request lifecycle.
+                  </li>
+                </ol>
+                <h2>Original two-component fixture</h2>
                 <p>
                   1. Open the retry sample and run verification. Inspect C1 → S2
                   under Interactions. Both versions agree on a little-endian
@@ -644,7 +837,15 @@ function App() {
               </>
             ) : path === "/evidence" ? (
               <>
-                <h1>Evidence / 0.2</h1>
+                <h1>Evidence / 0.3</h1>
+                <p>
+                  The release graph supports multiple components, explicit
+                  version moves and independent proof checking. Reproduce the
+                  published graph experiments in the repository.
+                </p>
+                <a href={repo + "/blob/main/evidence/GRAPH_EVALUATION.md"}>
+                  Read the graph evaluation →
+                </a>
                 <p>
                   2,048 synthetic Boolean configurations · 434 winning policies
                   · 1,614 bounded losses. The independent truth table agreed on
@@ -664,7 +865,15 @@ function App() {
               </>
             ) : (
               <>
-                <h1>Model guide / 0.2</h1>
+                <h1>Model guide / 0.3</h1>
+                <p>
+                  Use the graph editor or import a concord/graph-1 model. Set
+                  component versions, initial and target releases, and permitted
+                  directed moves. Each dependency declares contracts for every
+                  version at either endpoint. A pending request retains its
+                  original encoding. A rollback step is a declared move back to
+                  an earlier version.
+                </p>
                 <p>
                   Import a concord/1 JSON file up to 64 KiB. Export the sample
                   for the exact schema. Each client declares its unsigned
@@ -695,7 +904,7 @@ function App() {
         )}
       </main>
       <footer className="wrap">
-        Concord　/　0.2　 ·　 Bounded host analysis only　 ·　 No native QNX
+        Concord　/　0.3　 ·　 Bounded host analysis only　 ·　 No native QNX
         execution　 {link("/codelab", "Codelab")}
       </footer>
     </>

@@ -1,0 +1,273 @@
+{
+  "status": "UNKNOWN",
+  "evidence": "lexical inventory",
+  "artifact": {
+    "file": "src/hardware/devb/sdmmc/public/hw/dcmd_sim_mmcsd.h",
+    "revision": "573dda1a1ca387551e5413eeb84db5a4721e5ce3",
+    "sha256": "ff8b17903c2e734c0f30136c53351b58127d10bfdfa87a35181969daf66b4939"
+  },
+  "facts": [
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 59
+    },
+    {
+      "symbol": "union",
+      "kind": "representation-token",
+      "line": 62
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 63
+    },
+    {
+      "symbol": "union",
+      "kind": "representation-token",
+      "line": 66
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 67
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 75
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 97
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 106
+    },
+    {
+      "symbol": "union",
+      "kind": "representation-token",
+      "line": 109
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 110
+    },
+    {
+      "symbol": "union",
+      "kind": "representation-token",
+      "line": 121
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 122
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 130
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 147
+    },
+    {
+      "symbol": "union",
+      "kind": "representation-token",
+      "line": 165
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 166
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 170
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 210
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 259
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 279
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 287
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 308
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 320
+    },
+    {
+      "symbol": "DCMD_MMCSD_GET_CID",
+      "kind": "representation-token",
+      "line": 326
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 326
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 326
+    },
+    {
+      "symbol": "DCMD_MMCSD_WRITE_PROTECT",
+      "kind": "representation-token",
+      "line": 327
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 327
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 327
+    },
+    {
+      "symbol": "DCMD_MMCSD_GET_CSD",
+      "kind": "representation-token",
+      "line": 328
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 328
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 328
+    },
+    {
+      "symbol": "DCMD_MMCSD_ERASE",
+      "kind": "representation-token",
+      "line": 329
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 329
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 329
+    },
+    {
+      "symbol": "DCMD_MMCSD_CARD_REGISTER",
+      "kind": "representation-token",
+      "line": 330
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 330
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 330
+    },
+    {
+      "symbol": "DCMD_MMCSD_GET_ECCERR_ADDR",
+      "kind": "representation-token",
+      "line": 331
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 331
+    },
+    {
+      "symbol": "DCMD_MMCSD_VUC_CMD",
+      "kind": "representation-token",
+      "line": 332
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 332
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 332
+    },
+    {
+      "symbol": "DCMD_MMCSD_RPMB_RW_FRAME",
+      "kind": "representation-token",
+      "line": 335
+    },
+    {
+      "symbol": "__DIOTF",
+      "kind": "representation-token",
+      "line": 335
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 335
+    },
+    {
+      "symbol": "DCMD_MMCSD_GET_CID_RAW",
+      "kind": "representation-token",
+      "line": 337
+    },
+    {
+      "symbol": "__DIOF",
+      "kind": "representation-token",
+      "line": 337
+    },
+    {
+      "symbol": "DCMD_MMCSD_ERASED_VAL",
+      "kind": "representation-token",
+      "line": 338
+    },
+    {
+      "symbol": "__DIOF",
+      "kind": "representation-token",
+      "line": 338
+    },
+    {
+      "symbol": "DCMD_MMCSD_RPMB_SIZE",
+      "kind": "representation-token",
+      "line": 339
+    },
+    {
+      "symbol": "__DIOF",
+      "kind": "representation-token",
+      "line": 339
+    }
+  ],
+  "truncated": false,
+  "reason": "Macros, target ABI, reachability and request effects require independent facts"
+}

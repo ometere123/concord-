@@ -1,0 +1,88 @@
+{
+  "status": "UNKNOWN",
+  "evidence": "lexical inventory",
+  "artifact": {
+    "file": "ports/weston/backends/qnx-screen/qnx-screen-event-monitor.c",
+    "revision": "445c4026dfc3abe0b2314355bb974073829e0484",
+    "sha256": "2352b145a098bc55041352ee38325afe18aea2214935f5960c979cf0b28e4be2"
+  },
+  "facts": [
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 47
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 50
+    },
+    {
+      "symbol": "MsgReceive",
+      "kind": "call-or-declaration",
+      "line": 52
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 70
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 73
+    },
+    {
+      "symbol": "ChannelCreate",
+      "kind": "call-or-declaration",
+      "line": 83
+    },
+    {
+      "symbol": "_NTO_CHF_DISCONNECT",
+      "kind": "pulse-token",
+      "line": 83
+    },
+    {
+      "symbol": "_NTO_CHF_UNBLOCK",
+      "kind": "pulse-token",
+      "line": 83
+    },
+    {
+      "symbol": "ConnectAttach",
+      "kind": "call-or-declaration",
+      "line": 89
+    },
+    {
+      "symbol": "ConnectDetach",
+      "kind": "call-or-declaration",
+      "line": 125
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 134
+    },
+    {
+      "symbol": "MsgSendPulse",
+      "kind": "call-or-declaration",
+      "line": 136
+    },
+    {
+      "symbol": "ConnectDetach",
+      "kind": "call-or-declaration",
+      "line": 142
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 148
+    },
+    {
+      "symbol": "MsgSendPulse",
+      "kind": "call-or-declaration",
+      "line": 150
+    }
+  ],
+  "truncated": false,
+  "reason": "Macros, target ABI, reachability and request effects require independent facts"
+}

@@ -1,0 +1,98 @@
+{
+  "status": "UNKNOWN",
+  "evidence": "lexical inventory",
+  "artifact": {
+    "file": "src/hardware/support/bcm2712/fan/resmgr.c",
+    "revision": "573dda1a1ca387551e5413eeb84db5a4721e5ce3",
+    "sha256": "9bc95d2e0716bab435166f1322845d530f7d6831fe27a70ce7690d6003d75657"
+  },
+  "facts": [
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 51
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 53
+    },
+    {
+      "symbol": "struct",
+      "kind": "representation-token",
+      "line": 77
+    },
+    {
+      "symbol": "_IO_XTYPE_MASK",
+      "kind": "representation-token",
+      "line": 100
+    },
+    {
+      "symbol": "_IO_XTYPE_NONE",
+      "kind": "representation-token",
+      "line": 100
+    },
+    {
+      "symbol": "_IO_READ_GET_NBYTES",
+      "kind": "representation-token",
+      "line": 122
+    },
+    {
+      "symbol": "_IO_SET_READ_NBYTES",
+      "kind": "representation-token",
+      "line": 128
+    },
+    {
+      "symbol": "_IO_SET_READ_NBYTES",
+      "kind": "representation-token",
+      "line": 135
+    },
+    {
+      "symbol": "_IO_XTYPE_MASK",
+      "kind": "representation-token",
+      "line": 159
+    },
+    {
+      "symbol": "_IO_XTYPE_NONE",
+      "kind": "representation-token",
+      "line": 159
+    },
+    {
+      "symbol": "_IO_WRITE_GET_NBYTES",
+      "kind": "representation-token",
+      "line": 164
+    },
+    {
+      "symbol": "_IO_SET_WRITE_NBYTES",
+      "kind": "representation-token",
+      "line": 173
+    },
+    {
+      "symbol": "_IO_SET_WRITE_NBYTES",
+      "kind": "representation-token",
+      "line": 214
+    },
+    {
+      "symbol": "iofunc_func_init",
+      "kind": "call-or-declaration",
+      "line": 268
+    },
+    {
+      "symbol": "read",
+      "kind": "handler-assignment-token",
+      "line": 271
+    },
+    {
+      "symbol": "write",
+      "kind": "handler-assignment-token",
+      "line": 272
+    },
+    {
+      "symbol": "resmgr_attach",
+      "kind": "call-or-declaration",
+      "line": 275
+    }
+  ],
+  "truncated": false,
+  "reason": "Macros, target ABI, reachability and request effects require independent facts"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "concord/graph-1",
+  "components": {
+    "publisher": [
+      "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+      "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+    ],
+    "qpp": [
+      "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+      "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+    ]
+  },
+  "initial": {
+    "publisher": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+    "qpp": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8"
+  },
+  "goal": {
+    "publisher": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8",
+    "qpp": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+  },
+  "moves": {
+    "publisher": [
+      [
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+      ]
+    ],
+    "qpp": [
+      [
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8"
+      ]
+    ]
+  },
+  "horizon": 8,
+  "links": [
+    {
+      "id": "front-volume",
+      "client": "publisher",
+      "server": "qpp",
+      "operation": "actuate",
+      "offers": {
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8": {
+          "fresh": false
+        },
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8": {
+          "fresh": false
+        }
+      },
+      "accepts": {
+        "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8": {
+          "durable": true,
+          "key": "logical"
+        },
+        "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8": {
+          "durable": true,
+          "key": "logical"
+        }
+      },
+      "observe": false,
+      "transfer": true
+    }
+  ]
+}

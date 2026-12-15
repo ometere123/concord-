@@ -1,0 +1,26 @@
+{
+  "status": "UNKNOWN",
+  "reason": "Direct declaration diff has no resolved includes, target layout or lifecycle facts",
+  "old": {
+    "present": false,
+    "source": {
+      "file": "spec/Cabin/Infotainment.vspec",
+      "revision": "525e2bd00ddf061851bdc75e849178e5d3ad5833",
+      "sha256": "6ac6f2290c9941febc29725acfb09d4d372a3126b42205ac54f5bcb758466d30"
+    }
+  },
+  "new": {
+    "present": true,
+    "fields": {
+      "datatype": "float",
+      "type": "actuator"
+    },
+    "source": {
+      "file": "spec/Cabin/Infotainment.vspec",
+      "revision": "a2503059cedbeb5058e701004a491ffacd406aae",
+      "sha256": "6461bd4324d431a7758ecaa47d839f944cb134182dfc20590332e0334e5da10b",
+      "line": 52
+    }
+  },
+  "changed": true
+}

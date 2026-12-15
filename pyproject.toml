@@ -3,7 +3,7 @@ requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "concord-evolution"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.10"
 [project.urls]
 Repository = "https://github.com/ometere123/concord-"
@@ -12,4 +12,4 @@ concord = "evolution.run:main"
 [tool.setuptools]
 packages = ["evolution"]
 [tool.setuptools.package-data]
-evolution = ["sample.json","pending.json"]
+evolution = ["sample.json","pending.json","qnx-qpp-template.json"]

@@ -11,3 +11,7 @@ GitHub repository 1497010470 confirmed empty on initialization. Fresh source-onl
 python -m unittest discover -s handoff/reference and python -m unittest evolution.test_game passed 8 and 6 tests. python -m evolution.bench verified the frozen 2,176 decisions and independently checked each strategy or loss. python -m evolution.audit reproduced both catalog summaries. Clean clone npm ci --ignore-scripts and npm run build passed. The 0.2 wheel installed offline into an empty virtual environment. Browser checks include both positive and negative proof round trips. The bundled 0.1 movie is historical, the current screenshots show 0.2.
 
 node web/verify-source.test.mjs passed eight production guard cases. Netlify dashboard CONNECT 403 from Cloud. Shared browser initialization failed before opening a tab. No Netlify account changes made. The guard validates Git integration metadata during build and does not itself connect a site. Owner setup is documented in media/SUBMISSION.md. Official rules and QNX documentation remained blocked.
+
+## 0.3 escalation
+
+Graph search, certificate and loss checking, and independent replay are in evolution/graph.py and evolution/graphcheck.py. Frozen graph oracle inputs were committed before evaluation. See evidence/ACCEPTANCE.md, evidence/QNX_INTEGRATION.md, evidence/GRAPH_EVALUATION.md and evidence/COMPETITORS.md for commands and scope. Official documentation, rules and the Netlify dashboard still return proxy CONNECT 403. No Netlify changes, no public submission and no additional spend.

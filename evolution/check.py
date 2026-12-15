@@ -160,7 +160,12 @@ def replay(m, w):
     try:
         validate(m)
         i, j = w["pair"]
-        if i not in (1, 2) or j not in (1, 2):
+        if (
+            type(i) is not int
+            or type(j) is not int
+            or i not in (1, 2)
+            or j not in (1, 2)
+        ):
             return False
         old = 1 + int(m["reverse"])
         if (i, j) != (old, old) and not (
@@ -199,22 +204,43 @@ def replay(m, w):
                     or client["unit"] != previous["unit"]
                 ):
                     return False
-        elif y["durable"] and (not y["attempt"] or not x["fresh"]):
+        if set(w) != {"pair", "request", "property", "events"}:
             return False
-        expected = dict(
-            pair=[int(i), int(j)],
-            request=42,
-            property="exactly one effect under blind retry",
-            events=[
-                ["receive 100", 0],
-                ["commit", 1],
-                ["interrupt before reply", 1],
-                ["retry 101" if x["fresh"] else "retry 100", 2],
-            ],
-        )
-        if pending:
-            expected["property"] = "pending effect survives server replacement"
-            expected["events"].insert(3, [f"replace S{old} with S{j}", 1])
-        return canonical(expected) == canonical(w)
+        if type(w["request"]) is not int or w["request"] != 42:
+            return False
+        if not pending and w["property"] != "exactly one effect under blind retry":
+            return False
+        events = w["events"]
+        if type(events) is not list or len(events) != (5 if pending else 4):
+            return False
+        receiver = previous if pending else y
+        records = set()
+        count = 0
+        for position, event in enumerate(events):
+            if type(event) is not list or len(event) != 2 or type(event[1]) is not int:
+                return False
+            action, claimed = event
+            if position == 0 and action == "receive 100":
+                pass
+            elif position == 1 and action == "commit":
+                records.add(100 if receiver["attempt"] else 42)
+                count += 1
+            elif position == 2 and action == "interrupt before reply":
+                if not receiver["durable"]:
+                    records.clear()
+            elif pending and position == 3 and action == f"replace S{old} with S{j}":
+                if not m["transfer"] or receiver["attempt"] != y["attempt"]:
+                    records.clear()
+            elif position == len(events) - 1:
+                attempt = 100 + int(x["fresh"])
+                if action != f"retry {attempt}":
+                    return False
+                key = attempt if y["attempt"] else 42
+                count += key not in records
+            else:
+                return False
+            if claimed != count:
+                return False
+        return count == 2
     except (KeyError, TypeError, ValueError, RecursionError, AttributeError):
         return False

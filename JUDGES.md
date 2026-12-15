@@ -47,3 +47,18 @@ In the Pending handover sample, run verification and inspect both orders in Tran
 python -c 'import json;print(json.dumps(json.load(open("evidence/pending.json"))["loss"]))' >/tmp/loss.json
 concord evolution/pending.json --check /tmp/loss.json
 ```
+
+## Graph codelab
+
+Open the workbench and import `evidence/graph/drained-key-change.json`. The three-component model returns PASS while the Counterexamples tab shows an actuator-first path with duplicate effects. Inspect the checked policy in Transitions. Export the proof in Evidence, then import it through Check proof. Change one digest character and repeat the import to see rejection.
+
+Import `evidence/graph/incompatible-order.json` for NO_STRATEGY. The new gateway requires a wider accepted range, while the new actuator requires stable retry identity when interrupted. Each individual constraint admits an order. The combination excludes both.
+
+```sh
+sha256sum -c evidence/graph.freeze
+python -m unittest discover -s evolution -t .
+python -m evolution.graph_bench
+PYTHONPATH=. python web/graph_browser_test.py
+```
+
+The final command uses the running static preview. Source-grounded inputs and their limitations appear in the QNX evidence register.
