@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_reverified": true,
+  "certified": null,
+  "links": [
+    {
+      "link": "mac-payload",
+      "adapter": "octet-layout",
+      "verified": true
+    }
+  ]
+}

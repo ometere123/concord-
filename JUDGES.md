@@ -1,6 +1,19 @@
-# Concord for QNX 8.0 · host tool 0.2
+# Concord 0.4 for QNX 8.0
 
-Use Python 3.12 on Linux, Node 24.22.3, Chromium or Google Chrome on PATH and no SDK. Run from this branch's repository root.
+Run the CLI quickstart with Python 3.10 or later. An installable wheel is available in the release package.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --no-index concord_evolution-0.4.0-py3-none-any.whl
+concord evidence/qnx-playback-pair.json
+```
+
+Run from the extracted source directory and point the install command to the wheel. This example produces PASS and a checked connector-first policy. Its replay identifies the frame-size contract failure on a producer-first move.
+
+## Full reproduction
+
+Use Python 3.12 on Linux, Node 24.22.3 and Chromium or Google Chrome on PATH.
 
 ```sh
 python -m venv .venv

@@ -1,4 +1,5 @@
 import argparse, json
+import subprocess
 from .catalog import unique, bind
 from .core import solve as legacy_solve, validate as legacy_validate, digest
 from .check import check as legacy_check, replay as legacy_replay
@@ -90,12 +91,25 @@ def main():
     verify.add_argument("--check", metavar="PROOF")
     verify.add_argument("--replay", metavar="REPORT")
     p.add_argument("--catalog", nargs=3, metavar=("OLD", "NEW", "PATH"))
+    p.add_argument(
+        "--require-source",
+        metavar="CHECKOUT",
+        help="re-extract and verify supported source facts for every graph link",
+    )
     args = p.parse_args()
     try:
         m = parse_json(read(args.model))
         if args.catalog:
             a, b, path = args.catalog
             m = bind(m, read(a, 4000000), read(b, 4000000), path)
+        if args.require_source:
+            from .sourcecheck import source_check
+
+            source_links = source_check(m, args.require_source)
+            if not all(link["verified"] for link in source_links):
+                raise ValueError(
+                    "Re-extracted source constraints disagree with the model"
+                )
         if not graph_model(m):
             legacy_validate(m)
         if args.check:
@@ -113,7 +127,18 @@ def main():
             result = analyze(m)
             if args.catalog:
                 result["model"] = m
-    except (ValueError, TypeError, KeyError, OSError, RecursionError) as error:
+        if args.require_source:
+            result["sourceVerification"] = source_links
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        StopIteration,
+        OSError,
+        RecursionError,
+        subprocess.SubprocessError,
+    ) as error:
         result = dict(status="UNKNOWN", reason=str(error))
     print(json.dumps(result, indent=2))
     return {"PASS": 0, "UNKNOWN": 2}.get(result["status"], 1)

@@ -9,7 +9,9 @@ for (const f of [
 ])
   copyFileSync("node_modules/pyodide/" + f, "public/py/" + f);
 const modules = readdirSync("../evolution").filter((name) =>
-  /^(core|catalog|check|run|__init__|graph|graphcheck|qnx)\.py$/.test(name),
+  /^(core|catalog|check|run|__init__|graph|graphcheck|graphcodec|qnx)\.py$/.test(
+    name,
+  ),
 );
 for (const f of modules) copyFileSync("../evolution/" + f, "public/py/" + f);
 writeFileSync("public/py/modules.json", JSON.stringify(modules));

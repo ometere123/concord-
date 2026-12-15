@@ -7,6 +7,7 @@ import json
 import random
 from time import perf_counter
 
+from .core import canonical
 from .graph import solve
 from .graphcheck import check, replay
 from .graph_oracle import check_pair, oracle
@@ -134,7 +135,7 @@ def seeded_properties():
 def scale():
     base = model_at("observed-recovery")
     rows = []
-    for size in (3, 5, 8):
+    for size in (3, 5, 8, 10, 11):
         model = deepcopy(base)
         template = deepcopy(base["links"][0])
         for i in range(3, size):
@@ -152,14 +153,26 @@ def scale():
             result = solve(model)
             elapsed = perf_counter() - start
             proof = result.get("certificate") or result.get("loss")
+            check_elapsed = None
             if proof:
+                check_start = perf_counter()
                 assert check(model, proof)
+                check_elapsed = round(perf_counter() - check_start, 6)
+                assert result["status"] == (
+                    "PASS" if horizon == size else "NO_STRATEGY"
+                )
+            else:
+                assert result["status"] == "UNKNOWN" and size == 11 and horizon == 10
+
             rows.append(
                 dict(
                     components=size,
                     horizon=horizon,
                     status=result["status"],
                     seconds=round(elapsed, 6),
+                    checker_seconds=check_elapsed,
+                    proof_bytes=len(canonical(proof).encode()) if proof else None,
+                    proof_schema=proof["schema"] if proof else None,
                     stats=result.get("stats"),
                     reason=result.get("reason"),
                 )

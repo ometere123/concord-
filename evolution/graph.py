@@ -1,6 +1,7 @@
 """Finite graph release game with serial recovery at every version boundary."""
 
 from .core import canonical, digest
+from .graphcodec import compact_loss
 
 SCHEMA = "concord/graph-1"
 MAX_NODES = 1024
@@ -68,7 +69,7 @@ def validate(m):
     for link in m["links"]:
         require(
             type(link) is dict
-            and set(link) - {"provenance", "pending", "allowedPairs"}
+            and set(link) - {"provenance", "pending", "allowedPairs", "ipc"}
             == {
                 "id",
                 "client",
@@ -115,6 +116,25 @@ def validate(m):
             and type(link.get("pending", True)) is bool,
             "Invalid lifecycle facts",
         )
+        if "ipc" in link:
+            ipc = link["ipc"]
+            require(
+                type(ipc) is dict
+                and set(ipc) == {"channelUnblock", "pulseRevalidate", "disconnect"}
+                and type(ipc["channelUnblock"]) is bool
+                and ipc["disconnect"] in ("retain", "forget"),
+                "Unsupported IPC lifecycle",
+            )
+            guards = ipc["pulseRevalidate"]
+            require(
+                type(guards) is bool
+                or (
+                    type(guards) is dict
+                    and set(guards) == set(components[link["server"]])
+                    and all(type(v) is bool for v in guards.values())
+                ),
+                "Missing per-version unblock guard",
+            )
         for side, endpoint, fields in (
             ("offers", "client", {"fresh"}),
             ("accepts", "server", {"durable", "key"}),
@@ -127,7 +147,8 @@ def validate(m):
             for fact in table.values():
                 require(
                     type(fact) is dict
-                    and set(fact) == fields | {"wire", "unit", "min", "max"},
+                    and (set(fact) - ({"effect"} if side == "accepts" else set()))
+                    == fields | {"wire", "unit", "min", "max"},
                     "Invalid contract",
                 )
                 require(
@@ -136,6 +157,11 @@ def validate(m):
                     and type(fact["max"]) is int
                     and -(2**31) <= fact["min"] <= fact["max"] < 2**32,
                     "Unsupported domain",
+                )
+                require(
+                    "effect" not in fact
+                    or fact["effect"] in ("add", "replace", "actuate"),
+                    "Unsupported effect",
                 )
                 require(
                     (
@@ -178,6 +204,16 @@ def assess(model, before, after):
             or not accept["min"] <= offer["min"] <= offer["max"] <= accept["max"]
         ):
             return None, [link["id"], kind, "contract"]
+        expected = {"increment": "add", "write": "replace", "actuate": "actuate"}[
+            link["operation"]
+        ]
+        if accept.get("effect", expected) != expected:
+            return None, [link["id"], kind, "effect contract"]
+        ipc = link.get("ipc")
+        if ipc and ipc["channelUnblock"]:
+            guard = ipc["pulseRevalidate"]
+            if not (guard if type(guard) is bool else guard[after[link["server"]]]):
+                return None, [link["id"], kind, "stale unblock"]
         # The pending envelope retains its old encoding. The recovering client chooses its new attempt ID.
         fresh = link["offers"][after[link["client"]]]["fresh"]
         retained = accept["durable"]
@@ -185,8 +221,12 @@ def assess(model, before, after):
             retained &= (
                 old["durable"] and link["transfer"] and old["key"] == accept["key"]
             )
+        if ipc and ipc["disconnect"] == "forget":
+            retained = False
         recognizes = retained and (accept["key"] == "logical" or not fresh)
-        if not link["observe"] and not recognizes:
+        # An explicitly declared pure replacement can repeat the same value.
+        idempotent = link["operation"] == "write" and accept.get("effect") == "replace"
+        if not link["observe"] and not (recognizes or idempotent):
             return None, [link["id"], kind, "ambiguous commit"]
         recovery.setdefault(link["id"], {})[kind] = (
             {"absent": "retry", "committed": "skip"}
@@ -203,6 +243,16 @@ def diagnostic(path, blocked):
             events=["receive", "commit", "interruption", "retry", "commit"],
             effects=[0, 1, 1, 1, 2],
         )
+    elif blocked[2] == "stale unblock":
+        witness["events"] = [
+            "receive request A (rcvid 42)",
+            "queue unblock for A",
+            "reply to A",
+            "receive request B (rcvid 42)",
+            "deliver stale unblock for A",
+            "terminate B before handling it",
+        ]
+        witness["effects"] = [0, 0, 1, 1, 1, 1]
     return witness
 
 
@@ -287,6 +337,8 @@ def solve(model):
         "initialRecovery": own,
         "initialBlocked": blocked,
     }
+    if not win and len(canonical(proof)) > 8192:
+        proof = compact_loss(model, proof)
     if len(canonical(proof)) > 65536:
         return {
             "status": "UNKNOWN",

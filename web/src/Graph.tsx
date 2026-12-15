@@ -192,6 +192,22 @@ export function GraphEditor({
             });
           }
         }
+        const ipc = (edge as any).ipc;
+        if (
+          edge.server === name &&
+          ipc &&
+          typeof ipc.pulseRevalidate === "object"
+        ) {
+          Object.assign(updated, {
+            ipc: {
+              ...ipc,
+              pulseRevalidate: {
+                ...ipc.pulseRevalidate,
+                [id]: ipc.pulseRevalidate[previousVersion],
+              },
+            },
+          });
+        }
         return updated;
       }),
     });
@@ -302,6 +318,42 @@ export function GraphEditor({
       </div>
       {model.links[selected] && (
         <>
+          <fieldset>
+            <legend>QNX IPC lifecycle</legend>
+            <p>
+              Enable the modeled unblock channel on this dependency. Pulse
+              revalidation and disconnect behavior belong to the declared
+              contract.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                checked={!!(model.links[selected] as any).ipc}
+                onChange={(event) => {
+                  const edge: any = { ...model.links[selected] };
+                  if (event.target.checked)
+                    edge.ipc = {
+                      channelUnblock: true,
+                      pulseRevalidate: Object.fromEntries(
+                        Object.keys(edge.accepts).map((version) => [
+                          version,
+                          true,
+                        ]),
+                      ),
+                      disconnect: "retain",
+                    };
+                  else delete edge.ipc;
+                  change({
+                    ...model,
+                    links: model.links.map((item, i) =>
+                      i === selected ? edge : item,
+                    ),
+                  });
+                }}
+              />
+              Model unblock and disconnect pulses
+            </label>
+          </fieldset>
           <EditableValue
             name="Dependency contract"
             value={model.links[selected]}

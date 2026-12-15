@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "digest": "36b212f827f6570067648f90d5f282c7423b494c1a2eba45bb5e32795cb2de2e",
+  "certificate": {
+    "schema": "graph-policy/1",
+    "digest": "36b212f827f6570067648f90d5f282c7423b494c1a2eba45bb5e32795cb2de2e",
+    "nodes": {
+      "0": {
+        "state": {
+          "Playback tool": "old",
+          "Playback connector": "old"
+        },
+        "remaining": 2,
+        "choices": [
+          {
+            "target": {
+              "Playback tool": "old",
+              "Playback connector": "new"
+            },
+            "recovery": {
+              "QPP playback record": {
+                "steady": {
+                  "absent": "retry",
+                  "committed": "skip"
+                }
+              }
+            },
+            "next": "1"
+          }
+        ]
+      },
+      "1": {
+        "state": {
+          "Playback tool": "old",
+          "Playback connector": "new"
+        },
+        "remaining": 1,
+        "choices": [
+          {
+            "target": {
+              "Playback tool": "new",
+              "Playback connector": "new"
+            },
+            "recovery": {
+              "QPP playback record": {
+                "steady": {
+                  "absent": "retry",
+                  "committed": "skip"
+                }
+              }
+            },
+            "next": "2"
+          }
+        ]
+      },
+      "2": {
+        "state": {
+          "Playback tool": "new",
+          "Playback connector": "new"
+        },
+        "remaining": 0,
+        "choices": []
+      }
+    },
+    "root": "0",
+    "initialRecovery": {
+      "QPP playback record": {
+        "steady": {
+          "absent": "retry",
+          "committed": "skip"
+        }
+      }
+    },
+    "initialBlocked": null
+  },
+  "loss": null,
+  "witness": {
+    "path": [
+      {
+        "Playback tool": "old",
+        "Playback connector": "old"
+      },
+      {
+        "Playback tool": "new",
+        "Playback connector": "old"
+      }
+    ],
+    "failure": [
+      "QPP playback record",
+      "steady",
+      "contract"
+    ]
+  },
+  "stats": {
+    "states": 3,
+    "transitions": 3,
+    "horizon": 2
+  },
+  "checked": true,
+  "replayed": true
+}

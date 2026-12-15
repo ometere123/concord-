@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_reverified": true,
+  "certified": null,
+  "links": [
+    {
+      "link": "QPP playback record",
+      "adapter": "qpp-playback",
+      "verified": true
+    }
+  ]
+}

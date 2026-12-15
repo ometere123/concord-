@@ -1,0 +1,30 @@
+{
+  "offers": {
+    "fccfad4187405cb0694374f4204ac1d296e51f64": {
+      "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+      "revision": "fccfad4187405cb0694374f4204ac1d296e51f64",
+      "mode": "field",
+      "symbol": "address"
+    },
+    "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+      "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+      "revision": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+      "mode": "field",
+      "symbol": "address"
+    }
+  },
+  "accepts": {
+    "fccfad4187405cb0694374f4204ac1d296e51f64": {
+      "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+      "revision": "fccfad4187405cb0694374f4204ac1d296e51f64",
+      "mode": "copy",
+      "symbol": "address"
+    },
+    "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+      "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+      "revision": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+      "mode": "copy",
+      "symbol": "address"
+    }
+  }
+}

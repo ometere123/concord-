@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "digest": "327a92da6c8fe3f434580210db7b037ca34531ccfe543bd337534a54147097e7",
+  "certificate": {
+    "schema": "graph-policy/1",
+    "digest": "327a92da6c8fe3f434580210db7b037ca34531ccfe543bd337534a54147097e7",
+    "nodes": {
+      "0": {
+        "state": {
+          "mailbox-response": "fccfad4187405cb0694374f4204ac1d296e51f64",
+          "bsp-copy": "fccfad4187405cb0694374f4204ac1d296e51f64"
+        },
+        "remaining": 2,
+        "choices": [
+          {
+            "target": {
+              "mailbox-response": "fccfad4187405cb0694374f4204ac1d296e51f64",
+              "bsp-copy": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+            },
+            "recovery": {
+              "mac-payload": {
+                "steady": {
+                  "absent": "retry",
+                  "committed": "skip"
+                },
+                "pending": {
+                  "absent": "retry",
+                  "committed": "skip"
+                }
+              }
+            },
+            "next": "1"
+          }
+        ]
+      },
+      "1": {
+        "state": {
+          "mailbox-response": "fccfad4187405cb0694374f4204ac1d296e51f64",
+          "bsp-copy": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+        },
+        "remaining": 1,
+        "choices": [
+          {
+            "target": {
+              "mailbox-response": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+              "bsp-copy": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+            },
+            "recovery": {
+              "mac-payload": {
+                "steady": {
+                  "absent": "retry",
+                  "committed": "skip"
+                },
+                "pending": {
+                  "absent": "retry",
+                  "committed": "skip"
+                }
+              }
+            },
+            "next": "2"
+          }
+        ]
+      },
+      "2": {
+        "state": {
+          "mailbox-response": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+          "bsp-copy": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+        },
+        "remaining": 0,
+        "choices": []
+      }
+    },
+    "root": "0",
+    "initialRecovery": {
+      "mac-payload": {
+        "steady": {
+          "absent": "retry",
+          "committed": "skip"
+        }
+      }
+    },
+    "initialBlocked": null
+  },
+  "loss": null,
+  "witness": null,
+  "stats": {
+    "states": 3,
+    "transitions": 3,
+    "horizon": 2
+  },
+  "checked": true,
+  "replayed": null
+}

@@ -1,0 +1,66 @@
+{
+  "release": "0.4.0",
+  "reproduction": "JUDGES.md",
+  "files": [
+    {
+      "path": "evidence/ACCEPTANCE-0.4.md",
+      "sha256": "bc428edfdc7f7bd5fbbeef067bd664ee7ddad3b782bc2ef12b19f43c8776fc4a"
+    },
+    {
+      "path": "evidence/GRAPH_EVALUATION.md",
+      "sha256": "f2db7d42db23c209617fdcf0de36a16f24019ab5ddc65fdffbfaa30e110bf6da"
+    },
+    {
+      "path": "evidence/QNX_INTEGRATION.md",
+      "sha256": "9791226d90a1d7c67f873532314f524558d7a79c12a6c2db453072646998f2e2"
+    },
+    {
+      "path": "evidence/graph-results.json",
+      "sha256": "8de362a3cdc0fe716091b1d0826f7b8634f73d734a42271b12d7c65a90f4665f"
+    },
+    {
+      "path": "evidence/ipc-stale-unblock-report.json",
+      "sha256": "138106b8680c56f6e54a19576ae1ed816f95b177d9a0239d702b66c072204c2f"
+    },
+    {
+      "path": "evidence/ipc-stale-unblock.json",
+      "sha256": "ef38d270819b4857e775abbbb59b8b53b542fde4e54b91cf6a008bc41dd3720e"
+    },
+    {
+      "path": "evidence/qnx-mbox-pair.json",
+      "sha256": "1a47d6cc00034ca9330f56e54a395e95dd1a52f7dae587adf3ba4bd1236456fb"
+    },
+    {
+      "path": "evidence/qnx-mbox-report.json",
+      "sha256": "996f832ec8f05f8f56e538500533a9e43781c45ad900c7bca094d96fccc0d27d"
+    },
+    {
+      "path": "evidence/qnx-mbox-sourcecheck.json",
+      "sha256": "14462a3b5fcd848e81764ec82c8f7543ddbb6bc22b5166c0ca6b470679240017"
+    },
+    {
+      "path": "evidence/qnx-playback-pair.json",
+      "sha256": "ce987d4b2e7150b34fd6f2ca2673577b32fbc4831a173298982713d81f12bedb"
+    },
+    {
+      "path": "evidence/qnx-playback-report.json",
+      "sha256": "ce8c64a8bce246460e90f4bf1aed9d84132fce36be9d64a333fd43114215dce9"
+    },
+    {
+      "path": "evidence/qnx-playback-sourcecheck.json",
+      "sha256": "98699804303f5d5985ef4fbb7f2c4e6f51fa677a18df92cba0b09d17abd1579d"
+    },
+    {
+      "path": "evidence/qnx-qpp-pair.json",
+      "sha256": "2d795901d8ad47f4860954cb7fd69c002574a0050f62064afe5eae1ee2e5de20"
+    },
+    {
+      "path": "evidence/qnx-qpp-report.json",
+      "sha256": "9144ce279071aee94f1ee23ca09817af13afb51dcb3cd2d28b83307acf203c10"
+    },
+    {
+      "path": "evidence/qnx-qpp-sourcecheck.json",
+      "sha256": "5b8fa8220de62fcb1248fc78e9a411bd8f476483649e1aabdc734f0cd335d16a"
+    }
+  ]
+}

@@ -34,3 +34,48 @@ The real revision pair produced a checked graph PASS. Changing the accepted unit
 Reproduce the inventory JSON with `python -m evolution.qnx inventory CHECKOUT REVISION PATH`, which exits 2 for UNKNOWN. It surfaces message calls or declarations, handler assignments, struct and command names, unblock and disconnect constants. Source patterns are token observations. Macros, indirect calls, conditional compilation, target struct layout, numeric devctl derivation and handler semantics require separate verified facts. The VSpec command is `python -m evolution.qnx vss-diff CHECKOUT OLD_SHA NEW_SHA spec/Cabin/Infotainment.vspec Media.Played.PlaybackRate` and also exits 2.
 
 QNX official IPC documentation requests to the qnx.com and www.qnx.com hostnames returned HTTP CONNECT 403. Public Git sources above establish the narrower observations. No reference source was copied into this repository, compiled or run.
+
+## Changed upstream playback frame contract
+
+The same QPP pins also differ at `lib/libplayback/public/playback/signal_event.h:16–27`. The declared object size rises from 1024 to 4096. The payload limit rises from 1016 to 4088 octets with eight-bit bytes and includes the terminating NUL. Neither limit describes a fixed on-wire record size. At `lib/libplayback/signal_event.c:33–45` the reader receives a two-field header and checks the actual length before receiving the body. At lines 84–90 the writer sends that header plus the actual body. The codec bytes and single event identifier are identical across the pinned revisions. The model requires equal endpoint byte order, well-formed terminated input and a drained connection at each version boundary. The checked result does not establish interruption behavior of the actual socket implementation.
+
+```sh
+python -m evolution.playback /tmp/qpp-review >/tmp/qpp-playback.json
+diff -u evidence/qnx-playback-pair.json /tmp/qpp-playback.json
+python -m evolution.run /tmp/qpp-playback.json
+python -m unittest evolution.test_playback
+```
+
+The graph finds a checked connector-first strategy and flags playback-tool-first with a contract violation at the mixed pair. This captures the changed source-supported length bound. It assumes the sender may supply the full valid range and is therefore a compatibility risk, with no claim of a field failure. Playback is a socket protocol in the QNX-targeted QPP project. The check does not require the QNX SDK or infer QNX message-passing ABI properties.
+
+To require source agreement before synthesis or independent proof checking, pass the local QPP checkout as a source requirement.
+
+```sh
+python -m evolution.run evidence/qnx-playback-pair.json \
+  --require-source /tmp/qpp-review
+```
+
+The CLI regenerates the model from the pinned files and rejects a mismatch before returning a verification verdict. This check binds to supported source facts and the adapter's explicit assumptions. It does not authenticate the checkout.
+
+## Fixed-size devctl framing control
+
+The SDK API `evolution.devctl.request_status` checks symbolic direction, class, subtype and size against verified descriptors and actual received bytes. The fixed-size request profile checks the payload extent independently of the declared nbytes and rejects truncated data. Output-only requests declare capacity with zero incoming payload in this profile. This is a host-side control with caller-supplied header size. It does not derive opaque command numbers or establish resource-manager framing, buffer padding or target ABI facts. Run `python -m unittest evolution.test_devctl`.
+
+## BSP source-derived octet payload
+
+`evolution.qnxlayout` projects an unambiguous, fixed-size `uint8_t` declaration. It also matches a literal copy count at a reviewed, hash-pinned copy site. The adapter rejects arbitrary preprocessing and unreviewed copy sites, ignores comments and string literals, and accepts only decimal literal sizes. It does not determine C/C++ types after preprocessing, field offsets, aggregate padding, numeric command IDs, destination capacity or actual packet reachability.
+
+The two Raspberry Pi BSP revisions `fccfad4187405cb0694374f4204ac1d296e51f64` and `a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f` supply the mailbox response body’s six-byte MAC address and the corresponding six-byte copy into startup networking data. These two declarations constrain both sides of a modeled extraction edge. The revisions differ in source notices. The reviewed interface is a payload slice. The mixed-width mailbox header and firmware behavior are outside this check. The graph's version separation and lifecycle assumptions are declared to isolate the compatibility projection.
+
+```sh
+git clone https://github.com/qnx/bsp_raspberrypi-bcm2712-rpi5 /tmp/pi5-review
+python -m evolution.qnxlayout bind evolution/qnx-mbox-template.json \
+  /tmp/pi5-review mac-payload evolution/qnx-mbox-selectors.json >/tmp/mbox.json
+diff evidence/qnx-mbox-pair.json /tmp/mbox.json
+python -m evolution.sourcecheck /tmp/mbox.json /tmp/pi5-review
+python -m evolution.run /tmp/mbox.json
+```
+
+The source reprojection and graph proof both pass. The rechecker compares the artifact hashes, extraction evidence, and the actual wire, unit and bounds consumed by the solver. A test changes a solver bound and verifies that reprojection rejects it.
+
+`python -m evolution.sourcecheck MODEL CHECKOUT --proof CERTIFICATE` also combines reprojection with the independent strategy or loss checker. All links need supported provenance to pass this command. Running without the proof checks source projections only. Catalog projections, BSP octet layouts and pinned playback records can be rechecked. The repository contents and selected revisions are provided by the caller. A successful check attests to those bytes and supported rules. It does not authenticate the origin server or independently verify declared lifecycle semantics.

@@ -7,7 +7,14 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
+import westonInventory from "../../evidence/qnx-weston.json";
+import fanInventory from "../../evidence/qnx-bsp-fan.json";
+import devctlInventory from "../../evidence/qnx-bsp-devctl.json";
+import { LifecycleTimeline, ArtifactInventory, SourceFacts } from "./Lifecycle";
 import { graphSample, GraphEditor } from "./Graph";
+import staleUnblock from "../../evidence/ipc-stale-unblock.json";
+import mailbox from "../../evidence/qnx-mbox-pair.json";
+import playback from "../../evidence/qnx-playback-pair.json";
 import qppGraph from "../../evidence/qnx-qpp-pair.json";
 import drained from "../../evidence/graph/drained-key-change.json";
 import keyChange from "../../evidence/graph/key-change.json";
@@ -328,6 +335,17 @@ function App() {
   );
   function graphPanel() {
     const proof = r?.certificate ?? r?.loss;
+    const compact = proof?.schema === "graph-loss/2";
+    const componentNames = Object.keys(m.components).sort((left, right) => {
+      const a = Array.from(left, (c) => c.codePointAt(0)!);
+      const b = Array.from(right, (c) => c.codePointAt(0)!);
+      for (let i = 0; i < Math.min(a.length, b.length); i++)
+        if (a[i] !== b[i]) return a[i] - b[i];
+      return a.length - b.length;
+    });
+    const proofStateCount = compact
+      ? proof.states.length
+      : Object.keys(proof?.nodes ?? {}).length;
     if (index === 0)
       return (
         <>
@@ -344,6 +362,9 @@ function App() {
                     observedRecovery,
                     drained,
                     qppGraph,
+                    playback,
+                    mailbox,
+                    staleUnblock,
                   ];
                   if (e.target.value)
                     reset(examples[Number(e.target.value) - 1]);
@@ -356,6 +377,9 @@ function App() {
                 <option value="3">Observable recovery</option>
                 <option value="4">Drained key change</option>
                 <option value="5">QPP catalog revision pair</option>
+                <option value="6">QPP Playback revision pair</option>
+                <option value="7">QNX BSP mailbox revision pair</option>
+                <option value="8">QNX IPC stale unblock</option>
               </select>
             </label>
             <button onClick={() => save(m, "graph-model")}>Export model</button>
@@ -398,6 +422,60 @@ function App() {
                       </p>
                     )),
               )}
+              {Array.isArray(edge.provenance?.facts) && (
+                <>
+                  <p>
+                    Imported artifact facts. The browser checks the model and
+                    proof using these declared inputs.
+                  </p>
+                  <SourceFacts
+                    repository="https://github.com/qnx/qnx-posix-publish-subscribe"
+                    entries={edge.provenance.facts.flatMap((fact: any) =>
+                      fact && typeof fact.artifact === "string"
+                        ? [{ ...fact, path: fact.artifact }]
+                        : [],
+                    )}
+                  />
+                </>
+              )}
+              {edge.provenance?.layout?.schema === "qnx-octet-layout/1" && (
+                <>
+                  <p>
+                    Imported binary layout facts. Source rechecking requires the
+                    upstream Git checkout.
+                  </p>
+                  <SourceFacts
+                    repository={
+                      JSON.stringify(edge.provenance.layout) ===
+                      JSON.stringify(mailbox.links[0].provenance.layout)
+                        ? "https://github.com/qnx/bsp_raspberrypi-bcm2712-rpi5"
+                        : undefined
+                    }
+                    entries={Object.values(
+                      edge.provenance.layout.sources ?? {},
+                    ).flatMap((table) =>
+                      Object.values(table ?? {}).flatMap((fact) =>
+                        fact && typeof fact === "object"
+                          ? [{ ...fact, path: fact.file }]
+                          : [],
+                      ),
+                    )}
+                  />
+                </>
+              )}
+              {edge.ipc && (
+                <p>
+                  Modeled QNX channel ·{" "}
+                  {typeof edge.ipc.pulseRevalidate === "object"
+                    ? "Per-version unblock guard"
+                    : edge.ipc.pulseRevalidate
+                      ? "Revalidate unblock pulse"
+                      : "Honor unblock pulse without revalidation"}{" "}
+                  · disconnect{" "}
+                  {edge.ipc.disconnect === "forget" ? "forgets" : "retains"}{" "}
+                  records
+                </p>
+              )}
               <pre>{fmt(edge)}</pre>
             </details>
           ))}
@@ -410,8 +488,46 @@ function App() {
           <h2>Release transitions</h2>
           <p>
             {r.certificate ? "Verified strategy" : "Bounded loss"} ·{" "}
-            {Object.keys(proof?.nodes ?? {}).length} proof states
+            {proofStateCount} proof states
           </p>
+          {compact && (
+            <p>
+              This proof lists reachable version combinations and their
+              remaining move budgets. The independent checker reconstructs the
+              transitions.
+            </p>
+          )}
+          {proof?.initialBlocked && (
+            <p>
+              Initial state blocked · {JSON.stringify(proof.initialBlocked)}
+            </p>
+          )}
+          {compact &&
+            proof.states
+              .slice(0, 100)
+              .map(([remaining, ...versions]: number[]) => (
+                <details key={[remaining, ...versions].join("-")}>
+                  <summary>
+                    Moves remaining {remaining} ·{" "}
+                    {componentNames
+                      .map(
+                        (name, i) =>
+                          name + " " + m.components[name][versions[i]],
+                      )
+                      .join(" / ")}
+                  </summary>
+                  <pre>
+                    {fmt(
+                      Object.fromEntries(
+                        componentNames.map((name, i) => [
+                          name,
+                          m.components[name][versions[i]],
+                        ]),
+                      ),
+                    )}
+                  </pre>
+                </details>
+              ))}
           {Object.entries(proof?.nodes ?? {})
             .slice(0, 100)
             .map(([id, node]: any) => (
@@ -422,7 +538,7 @@ function App() {
                 <pre>{fmt(node)}</pre>
               </details>
             ))}
-          {Object.keys(proof?.nodes ?? {}).length > 100 && (
+          {proofStateCount > 100 && (
             <p>
               The first 100 states are shown. Export the proof to inspect all
               states.
@@ -445,13 +561,10 @@ function App() {
                 ))}
               </ol>
               {r.witness.events && (
-                <ol>
-                  {r.witness.events.map((event: string, i: number) => (
-                    <li key={i}>
-                      {event} · effects {r.witness.effects?.[i]}
-                    </li>
-                  ))}
-                </ol>
+                <LifecycleTimeline
+                  events={r.witness.events}
+                  effects={r.witness.effects}
+                />
               )}
               <p>Failure · {r.witness.failure?.join(" / ")}</p>
               <pre>{fmt(r.witness)}</pre>
@@ -838,7 +951,7 @@ function App() {
               </>
             ) : path === "/evidence" ? (
               <>
-                <h1>Evidence / 0.3</h1>
+                <h1>Evidence / 0.4</h1>
                 <p>
                   The release graph supports multiple components, explicit
                   version moves and independent proof checking. Reproduce the
@@ -863,10 +976,26 @@ function App() {
                   Inspect upstream →
                 </a>
                 <pre>{fmt(external.model.signal[0])}</pre>
+                <h2>Inspected QNX source artifacts</h2>
+                <ArtifactInventory
+                  name="Weston event monitor"
+                  repository="https://github.com/qnx-ports/build-files"
+                  report={westonInventory}
+                />
+                <ArtifactInventory
+                  name="Raspberry Pi fan resource manager"
+                  repository="https://github.com/qnx/bsp_raspberrypi-bcm2712-rpi5"
+                  report={fanInventory}
+                />
+                <ArtifactInventory
+                  name="Raspberry Pi SD/MMC devctl header"
+                  repository="https://github.com/qnx/bsp_raspberrypi-bcm2712-rpi5"
+                  report={devctlInventory}
+                />
               </>
             ) : (
               <>
-                <h1>Model guide / 0.3</h1>
+                <h1>Model guide / 0.4</h1>
                 <p>
                   Use the graph editor or import a concord/graph-1 model. Set
                   component versions, initial and target releases, and permitted
@@ -905,7 +1034,7 @@ function App() {
         )}
       </main>
       <footer className="wrap">
-        Concord　/　0.3　 ·　 Bounded host analysis only　 ·　 No native QNX
+        Concord　/　0.4　 ·　 Bounded host analysis only　 ·　 No native QNX
         execution　 {link("/codelab", "Codelab")}
       </footer>
     </>

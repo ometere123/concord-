@@ -401,3 +401,17 @@ pre {
 .graph-editor legend {
   font-weight: 600;
 }
+
+.trace-events,
+.source-evidence {
+  padding-inline-start: 1.5rem;
+}
+.trace-events li,
+.source-evidence li {
+  margin-block: 0.45rem;
+  overflow-wrap: anywhere;
+}
+.trace-events button[aria-current="step"] {
+  border-color: var(--cobalt);
+  background: #dde3eb;
+}

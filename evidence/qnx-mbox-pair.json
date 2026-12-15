@@ -1,0 +1,127 @@
+{
+  "schema": "concord/graph-1",
+  "components": {
+    "mailbox-response": [
+      "fccfad4187405cb0694374f4204ac1d296e51f64",
+      "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+    ],
+    "bsp-copy": [
+      "fccfad4187405cb0694374f4204ac1d296e51f64",
+      "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+    ]
+  },
+  "initial": {
+    "mailbox-response": "fccfad4187405cb0694374f4204ac1d296e51f64",
+    "bsp-copy": "fccfad4187405cb0694374f4204ac1d296e51f64"
+  },
+  "goal": {
+    "mailbox-response": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+    "bsp-copy": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+  },
+  "moves": {
+    "mailbox-response": [
+      [
+        "fccfad4187405cb0694374f4204ac1d296e51f64",
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+      ]
+    ],
+    "bsp-copy": [
+      [
+        "fccfad4187405cb0694374f4204ac1d296e51f64",
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+      ]
+    ]
+  },
+  "links": [
+    {
+      "id": "mac-payload",
+      "client": "mailbox-response",
+      "server": "bsp-copy",
+      "operation": "write",
+      "offers": {
+        "fccfad4187405cb0694374f4204ac1d296e51f64": {
+          "fresh": false,
+          "wire": "u8-sequence/6",
+          "unit": "octets",
+          "min": 6,
+          "max": 6
+        },
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+          "fresh": false,
+          "wire": "u8-sequence/6",
+          "unit": "octets",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "accepts": {
+        "fccfad4187405cb0694374f4204ac1d296e51f64": {
+          "key": "logical",
+          "durable": false,
+          "wire": "u8-sequence/6",
+          "unit": "octets",
+          "min": 6,
+          "max": 6
+        },
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+          "key": "logical",
+          "durable": false,
+          "wire": "u8-sequence/6",
+          "unit": "octets",
+          "min": 6,
+          "max": 6
+        }
+      },
+      "observe": true,
+      "transfer": false,
+      "provenance": {
+        "layout": {
+          "schema": "qnx-octet-layout/1",
+          "sources": {
+            "offers": {
+              "fccfad4187405cb0694374f4204ac1d296e51f64": {
+                "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+                "revision": "fccfad4187405cb0694374f4204ac1d296e51f64",
+                "sha256": "6df506fc00e908d072514bd2825c206024b2dede3615fe93036393e65cf7c7a4",
+                "mode": "field",
+                "symbol": "address",
+                "line": 207,
+                "octets": 6
+              },
+              "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+                "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+                "revision": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+                "sha256": "a18f6e931d45063e20288e1b6e304913508e2872b1cc6c33fbe73fbd1d1bb5e7",
+                "mode": "field",
+                "symbol": "address",
+                "line": 228,
+                "octets": 6
+              }
+            },
+            "accepts": {
+              "fccfad4187405cb0694374f4204ac1d296e51f64": {
+                "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+                "revision": "fccfad4187405cb0694374f4204ac1d296e51f64",
+                "sha256": "6df506fc00e908d072514bd2825c206024b2dede3615fe93036393e65cf7c7a4",
+                "mode": "copy",
+                "symbol": "address",
+                "line": 217,
+                "octets": 6
+              },
+              "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+                "file": "src/hardware/startup/boards/bcm/bcm2712/mbox.c",
+                "revision": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+                "sha256": "a18f6e931d45063e20288e1b6e304913508e2872b1cc6c33fbe73fbd1d1bb5e7",
+                "mode": "copy",
+                "symbol": "address",
+                "line": 238,
+                "octets": 6
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "horizon": 2
+}

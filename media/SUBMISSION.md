@@ -12,7 +12,7 @@ Try the retry sample, then force server first. Enable a reliable commit observat
 2. Connect only https://github.com/ometere123/concord- to Netlify on an eligible free account with sufficient credits. Select main and the root netlify.toml settings. Leave base empty. Avoid paid add-ons. Verify /workbench/counterexamples by direct navigation and repeat JUDGES.md on the deployment. Confirm WASM MIME, browser console and the download/check round trip.
 3. Upload the captioned MP4 publicly to the authorized YouTube channel. Use the landing capture for the thumbnail. Check playback and captions while signed out. Enter the verified public repository, demo, tutorial and video links in Devpost and submit only after confirming current rules and rights.
 
-## 0.3 submission text
+## Stable 0.3 submission text
 
 **Category**  Developer Tooling & Host Tools
 
@@ -21,3 +21,11 @@ Concord answers a release engineering question for QNX developers. Can these com
 In the three-component codelab, changing the actuator first can duplicate a committed effect after an interrupted reply. A compatible order exists under a declared drain guarantee. In a second case the semantic contract requires the actuator first and lifecycle safety requires the gateway first. Both release endpoints pass and each individual analysis finds an order. The combined constraints exclude both. The repository includes frozen cases, independent reference comparisons and proof tampering tests.
 
 A QPP adapter feeds wire and signal facts from two pinned upstream revisions into the graph verifier. IPC and devctl source inventory identifies locations requiring native ABI or lifecycle evidence. Verification uses bounded host models and requires no QNX SDK.
+
+## Concord 0.4 submission text
+
+Concord finds compatible release sequences for QNX-targeted components under explicit communication and recovery contracts. Import a component graph in the browser or run the Python CLI. The engine checks representation, semantics and pending operations at each move. An independent checker verifies the resulting policy or bounded loss, and replay reconstructs the failed interaction.
+
+In the pinned QPP playback revision pair, the source-defined payload limit grows from 1,016 to 4,088 octets. The host verifier finds a connector-first release and reproduces the contract failure for a producer-first move. The source check re-extracts the pinned declarations and rejects edits to derived constraints. The playback case assumes matching byte order and drained connections at release boundaries.
+
+A separate host model explores the QNX resource-manager stale-unblock race. It shows how a delayed notification can affect a replacement request and why the receive-side guard matters. The evidence separates documented behavior, model assumptions and source-derived facts. The experiments use no QNX SDK, proprietary runtime or backend. See the executed demo and the judge guide for reproduction.

@@ -2,6 +2,7 @@
 
 from .core import canonical, digest
 from .graph import validate
+from .graphcodec import SCHEMA as COMPACT_LOSS, verify_compact
 
 
 def executions(model, start, state):
@@ -34,13 +35,28 @@ def executions(model, start, state):
             ):
                 yield name, mode, "contract", None
                 continue
+            effect = receiver.get("effect")
+            if effect is not None and (link["operation"], effect) not in (
+                ("increment", "add"),
+                ("write", "replace"),
+                ("actuate", "actuate"),
+            ):
+                yield name, mode, "effect contract", None
+                continue
+            settings = link.get("ipc", {})
+            guard = settings.get("pulseRevalidate", True)
+            revalidates = guard[state[s]] if isinstance(guard, dict) else guard
+            if settings.get("channelUnblock") and not revalidates:
+                yield name, mode, "stale unblock", None
+                continue
             previous = link["accepts"][origin]
             result = {}
             for committed in (False, True):
                 ledger = set()
-                effect = int(committed)
+                count = int(committed)
                 if (
                     committed
+                    and settings.get("disconnect") != "forget"
                     and previous["durable"]
                     and receiver["durable"]
                     and (
@@ -54,9 +70,13 @@ def executions(model, start, state):
                     if receiver["key"] == "logical"
                     else (101 if source["fresh"] else 100)
                 )
+                if effect == "replace":
+                    # The retried envelope assigns the same value, with no counted side effects.
+                    result[committed] = {"retry": 1, "skip": int(committed)}
+                    continue
                 result[committed] = {
-                    "retry": effect + int(attempt not in ledger),
-                    "skip": effect,
+                    "retry": count + int(attempt not in ledger),
+                    "skip": count,
                 }
             if not link["observe"] and result[True]["retry"] != 1:
                 yield name, mode, "ambiguous commit", result
@@ -112,6 +132,8 @@ def recovery_ok(model, before, after, choices):
 def check(model, proof):
     try:
         validate(model)
+        if isinstance(proof, dict) and proof.get("schema") == COMPACT_LOSS:
+            return verify_compact(model, proof, digest(model), allowed, failure)
         if (
             set(proof)
             != {
@@ -233,8 +255,50 @@ def replay(model, witness):
                         "commit",
                     ]
                     expected["effects"] = [0, 1, 1, 1, by_link[True]["retry"]]
+                elif problem[2] == "stale unblock":
+                    expected.update(interpret_stale_unblock())
                 return canonical(witness) == canonical(expected)
             prior = state
     except (ValueError, TypeError, KeyError, RecursionError):
         return False
     return False
+
+
+def interpret_stale_unblock():
+    """Interpret the declared receive-ID reuse race and derive its effect trace."""
+    current = None
+    queued = None
+    events = []
+    effects = []
+    committed = 0
+    for event, request in (
+        ("receive", "A"),
+        ("queue", "A"),
+        ("reply", "A"),
+        ("receive", "B"),
+        ("deliver", "A"),
+        ("terminate", "B"),
+    ):
+        if event == "receive":
+            assert current is None
+            current = request
+            label = f"receive request {request} (rcvid 42)"
+        elif event == "queue":
+            assert current == request
+            queued = request
+            label = f"queue unblock for {request}"
+        elif event == "reply":
+            assert current == request
+            committed += 1
+            current = None
+            label = f"reply to {request}"
+        elif event == "deliver":
+            assert queued == request and current != request
+            label = f"deliver stale unblock for {request}"
+        else:
+            assert current == request and queued != request
+            label = f"terminate {request} before handling it"
+            current = None
+        events.append(label)
+        effects.append(committed)
+    return dict(events=events, effects=effects)

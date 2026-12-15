@@ -55,6 +55,57 @@ with sync_playwright() as playwright:
                 page.get_by_role("button", name="Export report").click()
             assert json.loads(download.value.path().read_text()) == target
             page.locator(".work nav").get_by_role("link", name="Overview").click()
+        if size[0] == 1440:
+            page.get_by_label("Graph example").select_option("6")
+            page.locator(".work nav").get_by_role("link", name="Interactions").click()
+            page.locator("summary").filter(has_text="Playback tool").click()
+            assert (
+                page.get_by_role(
+                    "link",
+                    name="lib/libplayback/public/playback/signal_event.h",
+                    exact=False,
+                ).count()
+                == 2
+            )
+            page.locator(".work nav").get_by_role("link", name="Overview").click()
+            page.get_by_label("Graph example").select_option("4")
+            page.get_by_label("Model unblock and disconnect pulses").check()
+            page.get_by_role("checkbox", name="1", exact=True).first.uncheck()
+            page.get_by_role("button", name="Run verification").click()
+            page.locator(".toolbar").get_by_text("NO_STRATEGY", exact=True).wait_for()
+            page.locator(".work nav").get_by_role(
+                "link", name="Counterexamples"
+            ).click()
+            page.get_by_text("Independent replay · PASS").wait_for()
+            page.get_by_text("stale unblock", exact=False).first.wait_for()
+            page.locator(".work nav").get_by_role("link", name="Transitions").click()
+            page.get_by_text("Initial state blocked", exact=False).wait_for()
+            page.locator(".work nav").get_by_role("link", name="Overview").click()
+            components = [f"component{i}" for i in range(7)]
+            large = {
+                "schema": "concord/graph-1",
+                "links": [],
+                "horizon": 6,
+                "components": {name: ["one", "two"] for name in components},
+                "initial": {name: "one" for name in components},
+                "goal": {name: "two" for name in components},
+                "moves": {name: [["one", "two"]] for name in components},
+            }
+            page.locator('input[type="file"]').set_input_files(
+                {
+                    "name": "bounded.json",
+                    "mimeType": "application/json",
+                    "buffer": json.dumps(large).encode(),
+                }
+            )
+            page.locator(".toolbar").get_by_text("NO_STRATEGY", exact=True).wait_for()
+            page.locator(".work nav").get_by_role("link", name="Transitions").click()
+            page.get_by_text("127 proof states", exact=False).wait_for()
+            assert (
+                page.locator("summary").filter(has_text="Moves remaining").count()
+                == 100
+            )
+            page.locator(".work nav").get_by_role("link", name="Overview").click()
         page.locator('input[type="file"]').set_input_files(
             {
                 "name": "duplicate.json",

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_reverified": true,
+  "certified": null,
+  "links": [
+    {
+      "link": "front-volume",
+      "adapter": "qpp-catalog",
+      "verified": true
+    }
+  ]
+}

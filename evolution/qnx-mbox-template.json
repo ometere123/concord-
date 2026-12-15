@@ -1,0 +1,64 @@
+{
+  "schema": "concord/graph-1",
+  "components": {
+    "mailbox-response": [
+      "fccfad4187405cb0694374f4204ac1d296e51f64",
+      "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+    ],
+    "bsp-copy": [
+      "fccfad4187405cb0694374f4204ac1d296e51f64",
+      "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+    ]
+  },
+  "initial": {
+    "mailbox-response": "fccfad4187405cb0694374f4204ac1d296e51f64",
+    "bsp-copy": "fccfad4187405cb0694374f4204ac1d296e51f64"
+  },
+  "goal": {
+    "mailbox-response": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f",
+    "bsp-copy": "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+  },
+  "moves": {
+    "mailbox-response": [
+      [
+        "fccfad4187405cb0694374f4204ac1d296e51f64",
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+      ]
+    ],
+    "bsp-copy": [
+      [
+        "fccfad4187405cb0694374f4204ac1d296e51f64",
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f"
+      ]
+    ]
+  },
+  "links": [
+    {
+      "id": "mac-payload",
+      "client": "mailbox-response",
+      "server": "bsp-copy",
+      "operation": "write",
+      "offers": {
+        "fccfad4187405cb0694374f4204ac1d296e51f64": {
+          "fresh": false
+        },
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+          "fresh": false
+        }
+      },
+      "accepts": {
+        "fccfad4187405cb0694374f4204ac1d296e51f64": {
+          "key": "logical",
+          "durable": false
+        },
+        "a48f8b23a850ec04f36804d5cbe6fa95b7ca7d9f": {
+          "key": "logical",
+          "durable": false
+        }
+      },
+      "observe": true,
+      "transfer": false
+    }
+  ],
+  "horizon": 2
+}

@@ -373,7 +373,10 @@
       "components": 3,
       "horizon": 3,
       "status": "PASS",
-      "seconds": 0.000133,
+      "seconds": 0.000125,
+      "checker_seconds": 0.000142,
+      "proof_bytes": 1312,
+      "proof_schema": "graph-policy/1",
       "stats": {
         "states": 4,
         "transitions": 6,
@@ -385,7 +388,10 @@
       "components": 3,
       "horizon": 2,
       "status": "NO_STRATEGY",
-      "seconds": 0.000142,
+      "seconds": 0.000338,
+      "checker_seconds": 0.000272,
+      "proof_bytes": 2976,
+      "proof_schema": "graph-loss/1",
       "stats": {
         "states": 7,
         "transitions": 9,
@@ -397,7 +403,10 @@
       "components": 5,
       "horizon": 5,
       "status": "PASS",
-      "seconds": 0.000349,
+      "seconds": 0.000341,
+      "checker_seconds": 0.000368,
+      "proof_bytes": 2762,
+      "proof_schema": "graph-policy/1",
       "stats": {
         "states": 6,
         "transitions": 15,
@@ -409,7 +418,10 @@
       "components": 5,
       "horizon": 4,
       "status": "NO_STRATEGY",
-      "seconds": 0.001639,
+      "seconds": 0.001171,
+      "checker_seconds": 0.000896,
+      "proof_bytes": 568,
+      "proof_schema": "graph-loss/2",
       "stats": {
         "states": 31,
         "transitions": 75,
@@ -421,7 +433,10 @@
       "components": 8,
       "horizon": 8,
       "status": "PASS",
-      "seconds": 0.000749,
+      "seconds": 0.000704,
+      "checker_seconds": 0.000637,
+      "proof_bytes": 5957,
+      "proof_schema": "graph-policy/1",
       "stats": {
         "states": 9,
         "transitions": 36,
@@ -432,10 +447,73 @@
     {
       "components": 8,
       "horizon": 7,
+      "status": "NO_STRATEGY",
+      "seconds": 0.017998,
+      "checker_seconds": 0.013127,
+      "proof_bytes": 5234,
+      "proof_schema": "graph-loss/2",
+      "stats": {
+        "states": 255,
+        "transitions": 1016,
+        "horizon": 7
+      },
+      "reason": null
+    },
+    {
+      "components": 10,
+      "horizon": 10,
+      "status": "PASS",
+      "seconds": 0.001023,
+      "checker_seconds": 0.000744,
+      "proof_bytes": 8770,
+      "proof_schema": "graph-policy/1",
+      "stats": {
+        "states": 11,
+        "transitions": 55,
+        "horizon": 10
+      },
+      "reason": null
+    },
+    {
+      "components": 10,
+      "horizon": 9,
+      "status": "NO_STRATEGY",
+      "seconds": 0.128798,
+      "checker_seconds": 0.080463,
+      "proof_bytes": 24686,
+      "proof_schema": "graph-loss/2",
+      "stats": {
+        "states": 1023,
+        "transitions": 5110,
+        "horizon": 9
+      },
+      "reason": null
+    },
+    {
+      "components": 11,
+      "horizon": 11,
+      "status": "PASS",
+      "seconds": 0.001474,
+      "checker_seconds": 0.001184,
+      "proof_bytes": 10417,
+      "proof_schema": "graph-policy/1",
+      "stats": {
+        "states": 12,
+        "transitions": 66,
+        "horizon": 11
+      },
+      "reason": null
+    },
+    {
+      "components": 11,
+      "horizon": 10,
       "status": "UNKNOWN",
-      "seconds": 0.094804,
+      "seconds": 0.111858,
+      "checker_seconds": null,
+      "proof_bytes": null,
+      "proof_schema": null,
       "stats": null,
-      "reason": "Proof exceeds the 64 KiB certificate limit"
+      "reason": "State budget exhausted"
     }
   ]
 }

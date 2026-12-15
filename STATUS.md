@@ -15,3 +15,7 @@ node web/verify-source.test.mjs passed eight production guard cases. Netlify das
 ## 0.3 escalation
 
 Graph search, certificate and loss checking, and independent replay are in evolution/graph.py and evolution/graphcheck.py. Frozen graph oracle inputs were committed before evaluation. See evidence/ACCEPTANCE.md, evidence/QNX_INTEGRATION.md, evidence/GRAPH_EVALUATION.md and evidence/COMPETITORS.md for commands and scope. Official documentation, rules and the Netlify dashboard still return proxy CONNECT 403. No Netlify changes, no public submission and no additional spend.
+
+## 0.4 release evidence
+
+The known-good 0.3 source remains addressable at `832433cb1c327acc5206202bcadee35e7b01d2ea`. Its local package and checksums passed. The 0.4 implementation and reproduction boundaries are tracked in `evidence/ACCEPTANCE-0.4.md`. Cloud requests to the QNX docs and Netlify dashboard returned proxy CONNECT 403. QNX modeling uses the supplied documentation facts and pinned host-readable artifacts. The QPP playback change and BSP payload checks are source-grounded, with lifecycle assumptions recorded separately.

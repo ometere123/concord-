@@ -48,3 +48,36 @@ class QNXAdapterTests(unittest.TestCase):
         fact = vspec_entry(raw, "A", "example.vspec", "fixture")
         self.assertEqual(fact["fields"], {"datatype": "uint8"})
         self.assertEqual(fact["source"]["line"], 1)
+
+    def test_octet_projection_rejects_preprocessing_and_copies(self):
+        from .qnxlayout import projection
+
+        m = projection(b"uint8_t packet[8];", "fixture.h", "fixture", "field", "packet")
+        self.assertEqual(m["octets"], 8)
+        for raw in (
+            b"#if 0\nuint8_t packet[8];\n#endif",
+            b"// uint8_t packet[8];",
+            b'"uint8_t packet[8];"',
+            b"uint8_t packet[n];",
+        ):
+            with self.assertRaises(ValueError):
+                projection(raw, "fixture.h", "fixture", "field", "packet")
+        with self.assertRaises(ValueError):
+            projection(
+                b"memcpy(p, x->packet, 8);", "fixture.c", "fixture", "copy", "packet"
+            )
+
+    def test_reverification_rejects_modified_solver_constraint(self):
+        from unittest.mock import patch
+        from .qnxlayout import bind_layout, reverify
+
+        template = json.loads(Path("evolution/qnx-mbox-template.json").read_text())
+        selectors = json.loads(Path("evolution/qnx-mbox-selectors.json").read_text())
+        with patch("evolution.qnxlayout.git_blob", return_value=b"uint8_t address[6];"):
+            for row in selectors["accepts"].values():
+                row["mode"] = "field"
+            bound = bind_layout(template, "/fixture", "mac-payload", selectors)
+            self.assertTrue(reverify(bound, "/fixture", "mac-payload"))
+            row = next(iter(bound["links"][0]["accepts"].values()))
+            row["max"] += 1
+            self.assertFalse(reverify(bound, "/fixture", "mac-payload"))

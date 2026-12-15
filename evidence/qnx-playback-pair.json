@@ -1,0 +1,106 @@
+{
+  "schema": "concord/graph-1",
+  "components": {
+    "Playback tool": [
+      "old",
+      "new"
+    ],
+    "Playback connector": [
+      "old",
+      "new"
+    ]
+  },
+  "initial": {
+    "Playback tool": "old",
+    "Playback connector": "old"
+  },
+  "goal": {
+    "Playback tool": "new",
+    "Playback connector": "new"
+  },
+  "moves": {
+    "Playback tool": [
+      [
+        "old",
+        "new"
+      ]
+    ],
+    "Playback connector": [
+      [
+        "old",
+        "new"
+      ]
+    ]
+  },
+  "horizon": 2,
+  "links": [
+    {
+      "id": "QPP playback record",
+      "client": "Playback tool",
+      "server": "Playback connector",
+      "operation": "write",
+      "offers": {
+        "old": {
+          "wire": "QPP playback 0x4956 host-order u32 pair plus NUL-terminated data",
+          "unit": "octets",
+          "min": 1,
+          "max": 1016,
+          "fresh": false
+        },
+        "new": {
+          "wire": "QPP playback 0x4956 host-order u32 pair plus NUL-terminated data",
+          "unit": "octets",
+          "min": 1,
+          "max": 4088,
+          "fresh": false
+        }
+      },
+      "accepts": {
+        "old": {
+          "wire": "QPP playback 0x4956 host-order u32 pair plus NUL-terminated data",
+          "unit": "octets",
+          "min": 1,
+          "max": 1016,
+          "durable": true,
+          "key": "logical"
+        },
+        "new": {
+          "wire": "QPP playback 0x4956 host-order u32 pair plus NUL-terminated data",
+          "unit": "octets",
+          "min": 1,
+          "max": 4088,
+          "durable": true,
+          "key": "logical"
+        }
+      },
+      "observe": true,
+      "transfer": false,
+      "pending": false,
+      "provenance": {
+        "class": "pinned-source",
+        "artifact": "lib/libplayback/public/playback/signal_event.h",
+        "codec": "lib/libplayback/signal_event.c",
+        "codecSha256": "9ac9e2e7bda94d3eb41d2ac505a8366542185f1e327c3d5e36ad59ad2bc44d2a",
+        "facts": [
+          {
+            "artifact": "lib/libplayback/public/playback/signal_event.h",
+            "revision": "535729a7f509f5bd3dd5b0e31f60a4dd3614f5e8",
+            "sha256": "27fce7a100b5a49f209d49aca5e8146440b6fed6df7d168fb4026acd75b63525",
+            "line": 16,
+            "message": "0x4956",
+            "payloadMax": 1016
+          },
+          {
+            "artifact": "lib/libplayback/public/playback/signal_event.h",
+            "revision": "b5ca892f37464bea4ff88db3fdbbb2cc651da6a8",
+            "sha256": "6d0060ad2b2465085ec65c76117456caae182503a9b05e90bde087038470c83b",
+            "line": 16,
+            "message": "0x4956",
+            "payloadMax": 4088
+          }
+        ],
+        "assumptions": "Equal host byte order, 8-bit bytes, successful frames satisfy NUL termination. Drain before release. Lifecycle fields are declarations, not observations."
+      }
+    }
+  ]
+}
