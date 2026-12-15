@@ -207,9 +207,10 @@ function App() {
             if (!file) return;
             try {
               if (file.size > 65536) throw Error("64 KiB limit");
-              const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
-                await file.arrayBuffer(),
-              );
+              const raw = new TextDecoder("utf-8", {
+                fatal: true,
+                ignoreBOM: true,
+              }).decode(await file.arrayBuffer());
               if (policy) run(raw);
               else run(undefined, raw);
             } catch (err) {

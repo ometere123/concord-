@@ -23,6 +23,8 @@ with sync_playwright() as playwright:
         page.get_by_label("Component ID").fill("logger")
         page.get_by_role("button", name="Add component").click()
         page.locator(".map").get_by_text("logger").wait_for()
+        page.get_by_label("New version ID").fill("preview")
+        page.get_by_role("button", name="Add version with existing contracts").click()
         page.get_by_label("Graph example").select_option("1")
         page.get_by_role("button", name="Run verification").click()
         page.locator(".toolbar").get_by_text(expected["status"], exact=True).wait_for()

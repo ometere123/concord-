@@ -18,3 +18,12 @@ The handoff gates and escalation criteria are tracked below. The earlier indepen
 | Rules and native claims | `evidence/SOURCES.md` and source register | Cloud CONNECT returns 403 for official rules and QNX documentation. No native result. |
 | Competitive work | `evidence/COMPETITORS.md` | Pinned source review with 13 CONTINUUM and nine PulseGuard host checks reproduced. No ranking or superiority score. |
 | Judging and media | `JUDGES.md`, `media/SUBMISSION.md`, `media/capture_graph.py` | Reproduction guide and submission draft. Public video and Devpost entry require owner account access. |
+
+## Remaining criteria
+
+- The browser edits components, versions, directed moves, allowed pair tables and endpoint contracts. It inspects a synthesized policy and rejected transitions. Exhaustive enumeration of all alternative winning policies is outside this release.
+- The IPC and resource manager adapter inventories real calls with source locations. It cannot infer target ABI, numeric devctl values or QNX pulse ordering from lexical patterns. The QPP octet actuator rule is the narrower source-to-constraint integration.
+- Multiple source projects were inspected. One genuine QPP pair enters unified policy checking and the pinned VSS pair enters a declaration diff. Native runtime labels and results remain unavailable.
+- The independent finite oracle supplies solver differential evidence. The scale probe is a small workload. It does not estimate industrial state-space performance. The search returns UNKNOWN at its explicit resource caps.
+- Hosted CI is separate from Netlify account authorization. In Netlify, import the public GitHub repository `ometere123/concord-`, select production `main` and retain the root configuration. Verify the account is on an eligible free plan with sufficient credits before the first production deploy. Verify direct workbench routes and same-origin WASM on the resulting public URL.
+- The authoring and evidence gaps limit the scope of any judging assessment. The defining experimental result is the conflicting-order case, supported by an independent reference search and checked loss proof.

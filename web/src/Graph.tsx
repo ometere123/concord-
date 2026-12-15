@@ -148,6 +148,8 @@ export function GraphEditor({
 }) {
   const [component, setComponent] = useState("");
   const [selected, setSelected] = useState(0);
+  const [versionComponent, setVersionComponent] = useState("");
+  const [version, setVersion] = useState("");
   const names = Object.keys(model.components);
   function addComponent(event: FormEvent) {
     event.preventDefault();
@@ -161,6 +163,39 @@ export function GraphEditor({
       moves: { ...model.moves, [name]: [["1", "2"]] },
     });
     setComponent("");
+  }
+  function addVersion(event: FormEvent) {
+    event.preventDefault();
+    const id = version.trim();
+    const name = versionComponent || names[0];
+    const versions = model.components[name as keyof typeof model.components];
+    if (!id || !versions || versions.includes(id) || versions.length >= 8)
+      return;
+    const previousVersion = versions[versions.length - 1];
+    change({
+      ...model,
+      components: { ...model.components, [name]: [...versions, id] },
+      links: model.links.map((edge) => {
+        const updated = { ...edge };
+        for (const [endpoint, contracts] of [
+          ["client", "offers"],
+          ["server", "accepts"],
+        ] as const) {
+          if (edge[endpoint] === name) {
+            Object.assign(updated, {
+              [contracts]: {
+                ...edge[contracts],
+                [id]: structuredClone(
+                  (edge[contracts] as any)[previousVersion],
+                ),
+              },
+            });
+          }
+        }
+        return updated;
+      }),
+    });
+    setVersion("");
   }
   return (
     <div className="graph-editor">
@@ -178,6 +213,29 @@ export function GraphEditor({
           disabled={!component.trim() || names.includes(component.trim())}
         >
           Add component
+        </button>
+      </form>
+      <form className="edit-row" onSubmit={addVersion}>
+        <label>
+          Version component{" "}
+          <select
+            value={versionComponent || names[0]}
+            onChange={(event) => setVersionComponent(event.target.value)}
+          >
+            {names.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          New version ID{" "}
+          <input
+            value={version}
+            onChange={(event) => setVersion(event.target.value)}
+          />
+        </label>
+        <button type="submit" disabled={!version.trim()}>
+          Add version with existing contracts
         </button>
       </form>
       <div className="map">

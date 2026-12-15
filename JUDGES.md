@@ -62,3 +62,5 @@ PYTHONPATH=. python web/graph_browser_test.py
 ```
 
 The final command uses the running static preview. Source-grounded inputs and their limitations appear in the QNX evidence register.
+
+The graph/QPP workflows and current release audit are documented in [QNX integration](evidence/QNX_INTEGRATION.md) and [acceptance](evidence/ACCEPTANCE.md).
